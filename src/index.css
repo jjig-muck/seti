@@ -1,0 +1,1517 @@
+/* 〈세티 (SETI) · 본판 + 우주 기관 확장〉 모바일 딥 스페이스 디자인 시스템 */
+:root {
+  color-scheme: dark;
+  --bg: #070a14;
+  --panel: rgba(13, 19, 36, 0.92);
+  --panel-2: rgba(20, 29, 53, 0.9);
+  --border: rgba(56, 189, 248, 0.22);
+  --border-soft: rgba(148, 163, 184, 0.2);
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --cyan: #38bdf8;
+  --gold: #facc15;
+  --purple: #a855f7;
+  --red: #ef4444;
+  --green: #22c55e;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  font-size: 13px;
+  line-height: 1.38;
+}
+
+button,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* === 로비 === */
+.seti-lobby {
+  min-height: 100dvh;
+  background-size: cover;
+  background-position: center;
+  padding: max(18px, env(safe-area-inset-top)) 14px max(28px, env(safe-area-inset-bottom));
+}
+.seti-lobby-inner {
+  max-width: 460px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.seti-hero {
+  text-align: center;
+  padding: 10px 4px 6px;
+}
+.seti-logo {
+  max-width: 210px;
+  width: 68%;
+  height: auto;
+  margin: 0 auto 8px;
+  display: block;
+  filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.45));
+}
+.seti-hero-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--gold);
+  background: rgba(250, 204, 21, 0.14);
+  border: 1px solid rgba(250, 204, 21, 0.38);
+}
+.seti-hero-title {
+  margin: 8px 0 4px;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.seti-hero-sub {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+.seti-guide-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.48);
+  background: rgba(14, 116, 144, 0.25);
+  color: #e0f2fe;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.seti-lobby-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  backdrop-filter: blur(8px);
+}
+.seti-lobby-card.is-save {
+  border-color: rgba(250, 204, 21, 0.5);
+  background: linear-gradient(135deg, rgba(250, 204, 21, 0.12), rgba(15, 23, 42, 0.92));
+}
+.seti-save-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.seti-save-title {
+  font-weight: 800;
+  font-size: 13px;
+}
+.seti-save-sub {
+  font-size: 11px;
+  color: var(--muted);
+}
+.seti-save-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.seti-field-label {
+  font-weight: 800;
+  font-size: 12px;
+  color: var(--cyan);
+  margin-bottom: 8px;
+}
+.seti-field-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.seti-field-label-row .seti-field-label {
+  margin-bottom: 0;
+}
+.seti-field-mini {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+.seti-sub-field {
+  margin-top: 10px;
+}
+
+.seti-seg-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.seti-seg-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-soft);
+  background: rgba(15, 23, 42, 0.72);
+  cursor: pointer;
+}
+.seti-seg-btn strong {
+  display: block;
+  font-size: 12px;
+}
+.seti-seg-btn span {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+}
+.seti-seg-btn.is-active {
+  border-color: var(--cyan);
+  background: rgba(56, 189, 248, 0.16);
+}
+
+.seti-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.seti-chip {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-soft);
+  background: rgba(15, 23, 42, 0.7);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.seti-chip.is-active {
+  border-color: var(--gold);
+  background: rgba(250, 204, 21, 0.18);
+  color: var(--gold);
+}
+
+.seti-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 0;
+  cursor: pointer;
+}
+.seti-toggle-row + .seti-toggle-row {
+  border-top: 1px solid var(--border-soft);
+}
+.seti-toggle-row strong {
+  display: block;
+  font-size: 12px;
+}
+.seti-toggle-row span {
+  display: block;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.seti-toggle-row input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--cyan);
+}
+
+.seti-mini-seg {
+  display: flex;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.seti-mini-seg button {
+  padding: 4px 9px;
+  border: 0;
+  background: transparent;
+  font-size: 11px;
+  cursor: pointer;
+}
+.seti-mini-seg button.is-active {
+  background: rgba(56, 189, 248, 0.24);
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+.seti-alien-picker {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.seti-alien-pick-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 4px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-soft);
+  background: rgba(15, 23, 42, 0.72);
+  font-size: 10.5px;
+  cursor: pointer;
+}
+.seti-alien-pick-btn img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.seti-alien-pick-btn.is-active {
+  background: rgba(56, 189, 248, 0.14);
+  font-weight: 700;
+}
+.seti-alien-rand-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.seti-start-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px;
+  border-radius: 14px;
+  border: 0;
+  background: linear-gradient(135deg, #0ea5e9, #6366f1);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(14, 165, 233, 0.35);
+}
+
+/* === 메인 게임 쉘 === */
+.seti-shell {
+  min-height: 100dvh;
+  max-width: 520px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(circle at 50% 0%, #101b3a 0%, #070a14 62%);
+}
+
+.seti-hud {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(6px + env(safe-area-inset-top, 0px)) 10px 6px;
+  background: rgba(7, 10, 20, 0.92);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+.seti-hud-left,
+.seti-hud-right,
+.seti-hud-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.seti-hud-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 1px solid var(--border-soft);
+  background: rgba(30, 41, 59, 0.72);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.seti-hud-pill {
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid var(--border-soft);
+  background: rgba(15, 23, 42, 0.85);
+}
+.seti-hud-pill.is-gold {
+  color: var(--gold);
+  border-color: rgba(250, 204, 21, 0.4);
+}
+.seti-hud-pill.is-purple {
+  color: #e9d5ff;
+  border-color: rgba(168, 85, 247, 0.45);
+}
+
+/* 전역 상단 토스트 (화면 중앙 차단 없음) */
+.seti-toast {
+  position: fixed;
+  top: calc(44px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1200;
+  pointer-events: none;
+  max-width: min(360px, 90vw);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: center;
+  background: rgba(15, 23, 42, 0.94);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+.seti-toast.is-good {
+  border-color: rgba(56, 189, 248, 0.65);
+  color: #e0f2fe;
+}
+.seti-toast.is-warn {
+  border-color: rgba(239, 68, 68, 0.65);
+  color: #fecaca;
+}
+
+.seti-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 8px 0;
+}
+
+/* === 태양계 SVG 보드 === */
+.solar-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 8px;
+}
+.solar-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.solar-rot-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--cyan);
+}
+.solar-zoom-btns {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.solar-zoom-btn {
+  min-width: 26px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 7px;
+  border: 1px solid var(--border-soft);
+  background: rgba(15, 23, 42, 0.85);
+  font-size: 10.5px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.solar-zoom-val {
+  min-width: 42px;
+}
+.solar-viewport {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 310px;
+  margin: 0 auto;
+  overflow: auto;
+  border-radius: 12px;
+  background: #050812;
+  display: grid;
+  place-items: center;
+}
+.solar-svg-wrap {
+  width: 100%;
+  max-width: 310px;
+  transition: transform 0.2s ease;
+}
+.solar-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.solar-sector-hit,
+.solar-planet-hit {
+  cursor: pointer;
+}
+.solar-detail-bar {
+  margin-top: 6px;
+  padding: 7px 9px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.86);
+  border: 1px solid var(--border-soft);
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+}
+.solar-detail-inner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.solar-detail-sub {
+  display: block;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.solar-detail-hint {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.solar-mini-actions {
+  display: flex;
+  gap: 5px;
+}
+.solar-mini-btn,
+.seti-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border-soft);
+  background: rgba(30, 41, 59, 0.9);
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.seti-mini-btn.is-cyan,
+.solar-mini-btn.is-cyan {
+  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(14, 165, 233, 0.22);
+  color: #e0f2fe;
+}
+.seti-mini-btn.is-red {
+  border-color: rgba(239, 68, 68, 0.55);
+  background: rgba(239, 68, 68, 0.2);
+  color: #fee2e2;
+}
+.seti-mini-btn:disabled,
+.solar-mini-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* === 플레이어 액션 독 === */
+.seti-dock {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+  padding: 9px 9px 0;
+}
+.seti-hint-bar {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  background: rgba(14, 116, 144, 0.2);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  color: #bae6fd;
+  font-size: 10.8px;
+}
+.seti-res-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+.seti-res-pill {
+  padding: 5px 6px;
+  border-radius: 9px;
+  background: var(--panel-2);
+  border: 1px solid var(--border-soft);
+  text-align: center;
+}
+.seti-res-pill.is-vp {
+  border-color: rgba(250, 204, 21, 0.42);
+  background: rgba(250, 204, 21, 0.1);
+}
+.seti-res-k {
+  display: block;
+  font-size: 9.5px;
+  color: var(--muted);
+}
+.seti-res-pill strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+}
+.seti-res-pill small {
+  display: block;
+  font-size: 9.5px;
+  color: var(--cyan);
+}
+
+.seti-meters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.seti-meter {
+  padding: 5px 7px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid var(--border-soft);
+}
+.seti-meter.is-ready {
+  border-color: var(--gold);
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.25);
+}
+.seti-meter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  margin-bottom: 4px;
+}
+.seti-meter-head span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+}
+.seti-meter-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(51, 65, 85, 0.8);
+  overflow: hidden;
+}
+.seti-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+.seti-meter-fill.is-cyan {
+  background: linear-gradient(90deg, #0284c7, #38bdf8);
+}
+.seti-meter-fill.is-gold {
+  background: linear-gradient(90deg, #d97706, #facc15);
+}
+
+.seti-dock-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+.seti-dock-tabs button {
+  padding: 7px 2px;
+  border-radius: 9px;
+  border: 1px solid var(--border-soft);
+  background: rgba(15, 23, 42, 0.75);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.seti-dock-tabs button.is-active {
+  border-color: var(--cyan);
+  background: rgba(56, 189, 248, 0.2);
+  color: #e0f2fe;
+}
+
+.seti-dock-body {
+  flex: 1;
+  min-height: 190px;
+  padding-bottom: 10px;
+}
+.seti-wait-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px;
+  margin-bottom: 7px;
+  border-radius: 9px;
+  background: rgba(168, 85, 247, 0.16);
+  border: 1px solid rgba(168, 85, 247, 0.42);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.seti-action-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+.seti-act-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  padding: 10px 9px;
+  border-radius: 11px;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(15, 23, 42, 0.9));
+  cursor: pointer;
+}
+.seti-act-btn.is-gold {
+  border-color: rgba(250, 204, 21, 0.45);
+  background: linear-gradient(135deg, rgba(250, 204, 21, 0.18), rgba(15, 23, 42, 0.9));
+}
+.seti-act-btn.is-purple {
+  border-color: rgba(168, 85, 247, 0.48);
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(15, 23, 42, 0.9));
+}
+.seti-act-btn strong {
+  display: block;
+  font-size: 12px;
+}
+.seti-act-btn span {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+}
+.seti-act-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.seti-sub-card {
+  margin-top: 8px;
+  padding: 8px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid var(--border-soft);
+}
+.seti-sub-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--cyan);
+  margin-bottom: 6px;
+}
+.seti-sub-tip {
+  font-size: 10.5px;
+  color: var(--muted);
+  margin: 4px 0 6px;
+}
+.seti-probe-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.seti-probe-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 5px 6px;
+  border-radius: 8px;
+  background: rgba(30, 41, 59, 0.55);
+}
+.seti-probe-info strong {
+  font-size: 11px;
+  margin-right: 6px;
+}
+.seti-probe-info span {
+  font-size: 10px;
+  color: var(--muted);
+}
+.seti-probe-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.seti-trade-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.seti-trade-row select {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 6px;
+  border-radius: 7px;
+  border: 1px solid var(--border-soft);
+  background: rgba(15, 23, 42, 0.92);
+  font-size: 11px;
+}
+
+/* === 실물 카드 그리드 & 스프라이트 === */
+.seti-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+.seti-card-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+}
+.seti-card {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid var(--border-soft);
+  background: #0f172a;
+}
+.seti-card.is-clickable {
+  cursor: pointer;
+}
+.seti-card.is-alien {
+  border-color: rgba(168, 85, 247, 0.72);
+}
+.seti-card.is-sa {
+  border-color: rgba(56, 189, 248, 0.62);
+}
+.seti-card.is-selected {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.45);
+}
+.seti-card.is-dim {
+  opacity: 0.62;
+}
+.seti-card-art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 150 / 209;
+  background-color: #1e293b;
+}
+.seti-card--lg .seti-card-art {
+  max-width: 220px;
+  margin: 0 auto;
+}
+.seti-card-cost {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(7, 10, 20, 0.9);
+  border: 1.5px solid var(--gold);
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+.seti-card-sector {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid #fff;
+}
+.seti-card-tag {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 800;
+}
+.seti-card-tag.is-alien {
+  background: rgba(168, 85, 247, 0.88);
+  color: #fff;
+}
+.seti-card-tag.is-sa {
+  background: rgba(14, 165, 233, 0.88);
+  color: #fff;
+}
+.seti-card-meta {
+  padding: 4px 5px;
+  background: rgba(11, 16, 30, 0.96);
+}
+.seti-card-name {
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.seti-card-sub {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.seti-card-effect {
+  margin-top: 4px;
+  font-size: 10.5px;
+  color: #bae6fd;
+}
+.seti-discard-mini {
+  padding: 3px 4px;
+  border-radius: 6px;
+  border: 1px solid var(--border-soft);
+  background: rgba(30, 41, 59, 0.85);
+  font-size: 9.5px;
+  cursor: pointer;
+}
+.seti-discard-mini:disabled {
+  opacity: 0.4;
+}
+
+/* === 외계인 보드 & 기술 === */
+.seti-alien-board-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.seti-alien-card {
+  padding: 8px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border);
+  background: rgba(15, 23, 42, 0.82);
+}
+.seti-alien-card.is-discovered {
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.25);
+}
+.seti-alien-head {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.seti-alien-art {
+  width: 60px;
+  height: 60px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.seti-alien-meta {
+  flex: 1;
+  min-width: 0;
+}
+.seti-alien-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.seti-alien-meta p {
+  margin: 3px 0 0;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.seti-status-pill {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 700;
+  background: rgba(56, 189, 248, 0.16);
+  color: var(--cyan);
+}
+.seti-status-pill.is-gold {
+  background: rgba(250, 204, 21, 0.22);
+  color: var(--gold);
+}
+.seti-trace-slots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-top: 7px;
+}
+.seti-trace-slot {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px;
+  border-radius: 8px;
+  border: 1px solid var(--border-soft);
+  background: rgba(7, 10, 20, 0.65);
+}
+.seti-trace-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.seti-trace-text strong {
+  display: block;
+  font-size: 9.5px;
+}
+.seti-trace-text small {
+  display: block;
+  font-size: 8.8px;
+  color: var(--muted);
+}
+
+.seti-tech-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.seti-tech-tile {
+  text-align: left;
+  padding: 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border-soft);
+  background: rgba(15, 23, 42, 0.85);
+  cursor: pointer;
+}
+.seti-tech-tile.is-probe {
+  border-left: 3px solid var(--cyan);
+}
+.seti-tech-tile.is-telescope {
+  border-left: 3px solid var(--gold);
+}
+.seti-tech-tile.is-computer {
+  border-left: 3px solid var(--purple);
+}
+.seti-tech-tile:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+.seti-tech-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+}
+.seti-tech-tile small {
+  display: block;
+  margin-top: 3px;
+  font-size: 10px;
+  color: var(--muted);
+}
+.seti-owned-tech {
+  margin-top: 8px;
+}
+.seti-owned-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.seti-owned-chip {
+  padding: 3px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+}
+
+/* === 하단 sticky 푸터 === */
+.seti-dock-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 850;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 -9px;
+  padding: 8px 9px calc(8px + env(safe-area-inset-bottom, 0px));
+  background: rgba(7, 10, 20, 0.96);
+  border-top: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+.seti-foot-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 6px;
+  border-radius: 9px;
+  border: 1px solid var(--border-soft);
+  background: rgba(30, 41, 59, 0.85);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.seti-foot-btn.is-pass {
+  border-color: rgba(250, 204, 21, 0.55);
+  background: rgba(250, 204, 21, 0.16);
+  color: var(--gold);
+}
+.seti-foot-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.seti-foot-round {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--cyan);
+}
+
+/* === 공통 모달 / 버튼 === */
+.seti-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background: rgba(2, 6, 17, 0.8);
+  display: grid;
+  place-items: center;
+  padding: 14px;
+}
+.seti-modal {
+  width: 100%;
+  max-width: 440px;
+  max-height: 86dvh;
+  display: flex;
+  flex-direction: column;
+  background: #0c1324;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
+.seti-modal--tall {
+  height: 82dvh;
+}
+.seti-modal--discovery {
+  padding: 18px 16px;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+.seti-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 13px;
+  border-bottom: 1px solid var(--border-soft);
+}
+.seti-modal-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 800;
+}
+.seti-modal-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  padding: 8px 12px 0;
+}
+.seti-modal-tabs button {
+  padding: 7px 4px;
+  border-radius: 8px;
+  border: 1px solid var(--border-soft);
+  background: rgba(15, 23, 42, 0.75);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.seti-modal-tabs button.is-active {
+  border-color: var(--cyan);
+  background: rgba(56, 189, 248, 0.2);
+}
+.seti-modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+}
+.seti-modal-desc {
+  margin: 0 0 10px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.seti-icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--border-soft);
+  background: rgba(30, 41, 59, 0.8);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.seti-icon-btn.is-danger {
+  color: #fca5a5;
+  border-color: rgba(239, 68, 68, 0.4);
+}
+.seti-btn-cyan {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 0;
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  color: #03101d;
+  font-weight: 800;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.seti-btn-cyan:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.seti-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-soft);
+  background: rgba(30, 41, 59, 0.72);
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+}
+.seti-btn-ghost:disabled {
+  opacity: 0.4;
+}
+
+/* 기관 선택 카드 */
+.seti-org-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.seti-org-card {
+  display: flex;
+  gap: 9px;
+  text-align: left;
+  padding: 8px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border);
+  background: rgba(15, 23, 42, 0.85);
+  cursor: pointer;
+}
+.seti-org-img {
+  width: 78px;
+  height: 54px;
+  border-radius: 7px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.seti-org-info {
+  flex: 1;
+  min-width: 0;
+}
+.seti-org-passive {
+  font-size: 11px;
+  color: var(--gold);
+  font-weight: 700;
+  margin: 2px 0;
+}
+.seti-org-stats {
+  font-size: 10.5px;
+  color: #cbd5e1;
+}
+.seti-org-info small {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* 카드 확대 모달 */
+.seti-inspect-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.seti-inspect-detail {
+  padding: 9px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid var(--border-soft);
+  font-size: 11.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.seti-inspect-btns {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+.seti-inspect-btns > button {
+  flex: 1;
+}
+
+/* 외계인 발견 축하 모달 */
+.seti-disc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(250, 204, 21, 0.2);
+  color: var(--gold);
+  font-weight: 800;
+  font-size: 11px;
+}
+.seti-disc-img {
+  width: 140px;
+  height: 140px;
+  border-radius: 16px;
+  object-fit: cover;
+  border: 2px solid var(--gold);
+}
+.seti-disc-title {
+  margin: 2px 0;
+  font-size: 19px;
+}
+.seti-disc-desc {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.seti-disc-bonus {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(168, 85, 247, 0.2);
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+/* 가이드 */
+.seti-guide-dots {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.seti-guide-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border-soft);
+  background: rgba(15, 23, 42, 0.85);
+  font-weight: 800;
+  font-size: 11px;
+  cursor: pointer;
+}
+.seti-guide-dot.is-active {
+  border-color: var(--cyan);
+  background: var(--cyan);
+  color: #03101d;
+}
+.seti-guide-badge {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--gold);
+}
+.seti-guide-title {
+  margin: 4px 0;
+  font-size: 18px;
+}
+.seti-guide-sub {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+.seti-guide-list {
+  margin: 0 0 12px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+}
+.seti-guide-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(250, 204, 21, 0.12);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  font-size: 11.5px;
+  color: #fef08a;
+}
+.seti-guide-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+}
+.seti-glossary-list,
+.seti-guide-aliens {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.seti-glossary-item {
+  padding: 8px;
+  border-radius: 9px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid var(--border-soft);
+}
+.seti-glossary-item strong {
+  display: block;
+  color: var(--cyan);
+  font-size: 11.5px;
+}
+.seti-glossary-item span {
+  font-size: 11px;
+  color: var(--muted);
+}
+.seti-guide-alien-card {
+  display: flex;
+  gap: 9px;
+  padding: 8px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border);
+  background: rgba(15, 23, 42, 0.82);
+}
+.seti-guide-alien-img {
+  width: 60px;
+  height: 60px;
+  border-radius: 9px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.seti-guide-alien-info p {
+  margin: 2px 0;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.seti-guide-alien-bonus {
+  font-size: 10.5px;
+  color: var(--gold);
+  font-weight: 700;
+}
+.seti-guide-alien-tip {
+  font-size: 10px;
+  color: #bae6fd;
+  margin-top: 2px;
+}
+
+/* 현황/로그/최종점수 */
+.seti-player-table,
+.seti-score-list,
+.seti-log-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.seti-player-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px;
+  border-radius: 9px;
+  border-left: 3px solid var(--cyan);
+  background: rgba(15, 23, 42, 0.84);
+}
+.seti-player-org {
+  font-size: 10px;
+  color: var(--muted);
+}
+.seti-player-nums {
+  display: flex;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.seti-log-row {
+  display: flex;
+  gap: 6px;
+  padding: 5px 7px;
+  border-radius: 7px;
+  font-size: 10.8px;
+  background: rgba(15, 23, 42, 0.72);
+}
+.seti-log-row.is-alien {
+  color: #e9d5ff;
+  background: rgba(168, 85, 247, 0.14);
+}
+.seti-log-row.is-solar {
+  color: #fef08a;
+  background: rgba(250, 204, 21, 0.12);
+}
+.seti-log-row.is-good {
+  color: #bae6fd;
+}
+.seti-log-row.is-round {
+  color: var(--gold);
+  font-weight: 700;
+}
+.seti-log-r {
+  color: var(--cyan);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.seti-winner-box {
+  padding: 12px;
+  border-radius: 12px;
+  text-align: center;
+  background: linear-gradient(135deg, rgba(250, 204, 21, 0.22), rgba(56, 189, 248, 0.18));
+  border: 1px solid var(--gold);
+  margin-bottom: 10px;
+}
+.seti-winner-box strong {
+  display: block;
+  font-size: 16px;
+}
+.seti-score-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: rgba(15, 23, 42, 0.84);
+  border: 1px solid var(--border-soft);
+}
+.seti-score-row.is-first {
+  border-color: var(--gold);
+}
+.seti-score-row small {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+}
+.seti-score-total {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--gold);
+}
+.seti-empty-box {
+  padding: 16px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--muted);
+  border: 1px dashed var(--border-soft);
+  border-radius: 10px;
+}
