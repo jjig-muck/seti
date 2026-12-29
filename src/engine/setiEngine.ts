@@ -4,6 +4,7 @@ import { ALIEN_CARD_IDS_BY_SPECIES, BASE_DECK_IDS, SA_DECK_IDS, SETI_CARD_MAP } 
 import { ORG_MAP, SPACE_AGENCY_ORGS, STANDARD_ORG } from '../data/setiOrganizations';
 import { RIVAL_CARDS } from '../data/setiRival';
 import {
+  PLANETS,
   PLANET_MAP,
   TECH_MAP,
   TECH_TILES,
@@ -56,10 +57,10 @@ export function cloneState(state: SetiGameState): SetiGameState {
   return JSON.parse(JSON.stringify(state)) as SetiGameState;
 }
 
-function addLog(
+export function addLog(
   state: SetiGameState,
   message: string,
-  tone: 'info' | 'good' | 'warn' | 'alien' | 'solar' | 'rival' = 'info',
+  tone: 'info' | 'good' | 'warn' | 'alien' | 'solar' | 'rival' | 'round' = 'info',
 ): void {
   const id = (state.nextLogId ?? 0) + 1;
   state.nextLogId = id;
@@ -123,11 +124,13 @@ export function rotateSolarSystem(state: SetiGameState): void {
   if (state.rotationCount % 2 === 0) state.ringRotations[1] = (state.ringRotations[1] + 1) % 8;
   if (state.rotationCount % 3 === 0) state.ringRotations[2] = (state.ringRotations[2] + 1) % 8;
 
-  // 궤도선/착륙선은 소속 행성 섹터를 따라 자동 이동
+  // 궤도선/착륙선은 소속 행성 섹터를 따라 이동, 우주 비행 탐사선은 중간 링 회전 주기에 연동해 공전
   for (const pr of state.probes) {
     if (pr.planetId) {
       const pDef = PLANET_MAP[pr.planetId];
       if (pDef) pr.sectorIndex = getPlanetSector(pDef, state.ringRotations);
+    } else if (pr.status === 'space' && state.rotationCount % 2 === 0) {
+      pr.sectorIndex = (pr.sectorIndex + 1) % 8;
     }
   }
   addLog(state, `태양계 3단 링 회전! (${state.rotationCount}회차)`, 'solar');
@@ -315,12 +318,21 @@ export function placeAlienTrace(state: SetiGameState, slot: number, color: Trace
         addData(p, rw.data ?? 0);
         if (rw.draw) drawCards(state, p, rw.draw);
 
-        // 전용 외계인 카드 10장을 덱 상단에 합류!
+        // 전용 외계인 카드를 덱 상단에 합류시키고 1장을 공개 열에 즉시 노출
         const alienIds = ALIEN_CARD_IDS_BY_SPECIES[ab.alienId] ?? [];
         if (alienIds.length > 0) {
-          state.deck.push(...shuffle(alienIds, state));
+          const shuffledAlien = shuffle(alienIds, state);
+          const featuredAlienCard = shuffledAlien.pop();
+          state.deck.push(...shuffledAlien);
+          if (featuredAlienCard) {
+            if (state.cardRow.length >= 3) {
+              const displaced = state.cardRow.pop();
+              if (displaced) state.deck.push(displaced);
+            }
+            state.cardRow.push(featuredAlienCard);
+          }
         }
-        addLog(state, `★ 외계 지성체 [${sp.nameKo}] 최초 발견!! 전용 카드 해금!`, 'alien');
+        addLog(state, `★ 외계 지성체 [${sp.nameKo}] 최초 발견!! 전용 카드 해금 및 공개 열 등장!`, 'alien');
       }
       return;
     }
@@ -371,7 +383,10 @@ export function moveProbe(prev: SetiGameState, slot: number, probeId: string, ta
 
   p.move -= dist;
   pr.sectorIndex = targetSector;
-  if (hasTech(p, 't_probe_2')) addData(p, 1);
+  const hasPlanetHere = PLANETS.some(
+    (pl) => getPlanetSector(pl, state.ringRotations) === targetSector,
+  );
+  if (hasTech(p, 't_probe_2') && hasPlanetHere) addData(p, 1);
   addLog(state, `${p.name}: 탐사선 이동 → ${state.sectors[targetSector]?.nameKo} (${targetSector + 1})`, 'info');
   return { ok: true, state };
 }
@@ -412,6 +427,9 @@ export function landOnPlanet(prev: SetiGameState, slot: number, probeId: string,
   const pr = state.probes.find((x) => x.id === probeId && x.owner === slot && x.status !== 'lander');
   const pl = PLANET_MAP[planetId];
   if (!p || !pr || !pl || !pl.canLand) return { ok: false, state: prev, error: '착륙할 수 없는 행성입니다.' };
+  if (pr.status === 'orbiter' && pr.planetId && pr.planetId !== planetId) {
+    return { ok: false, state: prev, error: '궤도선은 현재 소속 행성에만 착륙할 수 있습니다.' };
+  }
   const plSector = getPlanetSector(pl, state.ringRotations);
   if (pr.sectorIndex !== plSector) return { ok: false, state: prev, error: `${pl.nameKo}이(가) 있는 섹터로 먼저 이동하세요.` };
 
@@ -435,7 +453,7 @@ export function landOnPlanet(prev: SetiGameState, slot: number, probeId: string,
   return { ok: true, state };
 }
 
-function addSignalToSector(state: SetiGameState, slot: number, sectorIndex: number, amount: number): void {
+export function addSignalToSector(state: SetiGameState, slot: number, sectorIndex: number, amount: number): void {
   const sec = state.sectors[sectorIndex];
   const p = state.players[slot];
   if (!sec || !p) return;
@@ -445,18 +463,24 @@ function addSignalToSector(state: SetiGameState, slot: number, sectorIndex: numb
       const counts = new Map<number, number>();
       for (const s of sec.signals) counts.set(s, (counts.get(s) ?? 0) + 1);
       const ranked = [...counts.entries()].sort((a, b) => b[1] - a[1]);
-      const winner = ranked[0]?.[0];
-      const runner = ranked[1]?.[0];
-      if (winner !== undefined) {
+      const topCount = ranked[0]?.[1] ?? 0;
+      const winners = ranked.filter(([, cnt]) => cnt === topCount).map(([s]) => s);
+
+      for (const winner of winners) {
         const wp = state.players[winner];
+        if (!wp) continue;
         wp.vp += 4 + (hasTech(wp, 't_tele_4') ? 3 : 0);
         wp.totalScansWon += 1;
         placeAlienTrace(state, winner, 'yellow');
-        addLog(state, `[${sec.nameKo}] 신호 정산! 1등 ${wp.name} (+4 VP, 황색 흔적)`, 'good');
+        const label = winners.length > 1 ? '공동 1등' : '1등';
+        addLog(state, `[${sec.nameKo}] 신호 정산! ${label} ${wp.name} (+4 VP, 황색 흔적)`, 'good');
       }
-      if (runner !== undefined) {
-        state.players[runner].vp += 2;
-        addLog(state, `[${sec.nameKo}] 신호 정산! 2등 ${state.players[runner].name} (+2 VP)`, 'info');
+      if (winners.length === 1 && ranked[1] !== undefined) {
+        const runner = ranked[1][0];
+        if (state.players[runner]) {
+          state.players[runner].vp += 2;
+          addLog(state, `[${sec.nameKo}] 신호 정산! 2등 ${state.players[runner].name} (+2 VP)`, 'info');
+        }
       }
       sec.signals = [];
       sec.completedCount += 1;
@@ -505,6 +529,7 @@ export function playProjectCard(
   slot: number,
   cardId: string,
   fromRow = false,
+  preferredSector?: number,
 ): SetiEngineResult {
   const state = cloneState(prev);
   const p = state.players[slot];
@@ -534,9 +559,15 @@ export function playProjectCard(
   p.move += eff.move ?? 0;
   p.vp += (eff.vp ?? 0) + (hasTech(p, 't_comp_4') ? 1 : 0);
   if (eff.draw) drawCards(state, p, eff.draw);
+  if (eff.incomeCredits) p.incomeCredits += eff.incomeCredits;
+  if (eff.incomeEnergy) p.incomeEnergy += eff.incomeEnergy;
+  if (eff.incomeCards) p.incomeCards += eff.incomeCards;
   if (eff.scan) {
-    const idx = state.sectors.findIndex((s) => s.color === card.sector);
-    addSignalToSector(state, slot, idx >= 0 ? idx : 0, eff.scan);
+    const validPref =
+      preferredSector !== undefined && preferredSector >= 0 && preferredSector < state.sectors.length;
+    const sameColorIdx = state.sectors.findIndex((s) => s.color === card.sector);
+    const targetSec = validPref ? preferredSector : sameColorIdx >= 0 ? sameColorIdx : 0;
+    addSignalToSector(state, slot, targetSec, eff.scan);
   }
   if (eff.launchProbe) {
     const earthSector = getPlanetSector(PLANET_MAP.earth, state.ringRotations);
@@ -653,11 +684,11 @@ function resolveEndOfRound(state: SetiGameState): void {
   for (const p of state.players) {
     p.credits += p.incomeCredits;
     p.energy += p.incomeEnergy;
-    drawCards(state, p, Math.max(1, p.incomeCards - p.hand.length + 1));
+    drawCards(state, p, Math.max(1, p.incomeCards - p.hand.length));
     p.passed = false;
     p.passOrder = null;
   }
-  addLog(state, `=== ${state.round}라운드 시작! 수입 지급 완료 ===`, 'round' as 'info');
+  addLog(state, `=== ${state.round}라운드 시작! 수입 지급 완료 ===`, 'round');
 }
 
 export function clearRecentDiscovery(prev: SetiGameState): SetiEngineResult {

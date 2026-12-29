@@ -13,6 +13,7 @@ import { HelpOverlay } from './components/HelpOverlay';
 import { LobbyScreen } from './components/LobbyScreen';
 import { PlayerActionDock } from './components/PlayerActionDock';
 import { SolarSystemBoard } from './components/SolarSystemBoard';
+import { PLANET_MAP, getPlanetSector } from './data/setiSolarSystem';
 import { runAiTurn, runRivalTurn } from './engine/setiAi';
 import {
   analyzeData,
@@ -64,9 +65,9 @@ export function App() {
     saveSetiGame(gameState);
   }, [gameState]);
 
-  // AI / 라이벌 자동 턴 처리 (520ms 딜레이로 흐름 가독성 유지)
+  // AI / 라이벌 자동 턴 처리 (외계인 최초 발견 축하 모달 노출 중에는 일시 정지)
   useEffect(() => {
-    if (!gameState || gameState.phase !== 'action') return;
+    if (!gameState || gameState.phase !== 'action' || gameState.recentDiscoveryId !== null) return;
     const active = gameState.players[gameState.activeSlot];
     if (!active || (!active.isAi && !active.isRival) || active.passed) return;
 
@@ -213,8 +214,15 @@ export function App() {
           activeSlot={0}
           selectedSector={selectedSector}
           selectedPlanetId={selectedPlanetId}
-          onSelectSector={(idx) => setSelectedSector(idx)}
-          onSelectPlanet={(pid) => setSelectedPlanetId(pid)}
+          onSelectSector={(idx) => {
+            setSelectedPlanetId(null);
+            setSelectedSector(idx);
+          }}
+          onSelectPlanet={(pid) => {
+            setSelectedPlanetId(pid);
+            const pl = PLANET_MAP[pid];
+            if (pl) setSelectedSector(getPlanetSector(pl, gameState.ringRotations));
+          }}
           onQuickScan={
             isMyTurn
               ? (secIdx) => commit(scanSector(gameState, 0, secIdx), 'scan', `섹터 ${secIdx + 1} 스캔 완료!`)
@@ -264,7 +272,7 @@ export function App() {
         canPlay={isMyTurn}
         onPlay={() => {
           if (!inspectCard) return;
-          const res = playProjectCard(gameState, 0, inspectCard.id, inspectCard.fromRow);
+          const res = playProjectCard(gameState, 0, inspectCard.id, inspectCard.fromRow, selectedSector ?? undefined);
           if (res.ok) setInspectCard(null);
           commit(res, 'card', '프로젝트 카드 플레이!');
         }}
@@ -291,6 +299,7 @@ export function App() {
 
       <DiscoveryModal
         alienId={gameState.recentDiscoveryId}
+        slotIndex={gameState.aliens.find((a) => a.alienId === gameState.recentDiscoveryId)?.slotIndex}
         onClose={() => setGameState(clearRecentDiscovery(gameState).state)}
       />
 

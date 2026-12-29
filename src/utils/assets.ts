@@ -14,7 +14,7 @@ export function getCardVisualStyle(card: SetiCardDef): CSSProperties {
   if (card.imagePath) {
     return {
       backgroundImage: `url(${assetUrl(card.imagePath)})`,
-      backgroundSize: 'cover',
+      backgroundSize: 'contain',
       backgroundPosition: 'center',
       backgroundRepeat: 'no-repeat',
     };

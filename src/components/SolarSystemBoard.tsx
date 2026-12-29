@@ -237,7 +237,6 @@ export function SolarSystemBoard({
                         onClick={(e) => {
                           e.stopPropagation();
                           onSelectPlanet(pl.id);
-                          onSelectSector(getPlanetSector(pl, state.ringRotations));
                         }}
                       >
                         {isPlSel && (
@@ -283,15 +282,33 @@ export function SolarSystemBoard({
                           >
                             {pl.nameKo}
                           </text>
-                          {/* 궤도선 배지(청) · 착륙선 배지(적) */}
+                          {/* 궤도선(원형)·착륙선(사각형) 소유 플레이어 색상 배지 */}
                           {(orbiters.length > 0 || landers.length > 0) && (
-                            <g transform={`translate(${pos.x + pRadius - 2}, ${pos.y - pRadius - 3})`}>
-                              {orbiters.length > 0 && (
-                                <circle cx={0} cy={0} r={4.2} fill="#38bdf8" stroke="#0f172a" strokeWidth="1" />
-                              )}
-                              {landers.length > 0 && (
-                                <circle cx={orbiters.length > 0 ? 8 : 0} cy={0} r={4.2} fill="#ef4444" stroke="#0f172a" strokeWidth="1" />
-                              )}
+                            <g transform={`translate(${pos.x + pRadius - 4}, ${pos.y - pRadius - 3})`}>
+                              {orbiters.map((pr, idx) => (
+                                <circle
+                                  key={pr.id}
+                                  cx={idx * 7}
+                                  cy={0}
+                                  r={3.8}
+                                  fill={state.players[pr.owner]?.colorHex ?? '#38bdf8'}
+                                  stroke="#0f172a"
+                                  strokeWidth="1"
+                                />
+                              ))}
+                              {landers.map((pr, idx) => (
+                                <rect
+                                  key={pr.id}
+                                  x={(orbiters.length + idx) * 7 - 3.6}
+                                  y={-3.6}
+                                  width={7.2}
+                                  height={7.2}
+                                  rx={1.5}
+                                  fill={state.players[pr.owner]?.colorHex ?? '#ef4444'}
+                                  stroke="#ffffff"
+                                  strokeWidth="1"
+                                />
+                              ))}
                             </g>
                           )}
                         </g>
@@ -340,19 +357,31 @@ export function SolarSystemBoard({
             <div>
               <strong>{focusedPlanet.nameKo}</strong>
               <span className="solar-detail-sub">
-                섹터 {(focusedPlanetSector ?? 0) + 1} · 궤도 +{focusedPlanet.orbitReward.vp}VP
-                {focusedPlanet.canLand ? ` · 착륙 +${focusedPlanet.landReward.vp}VP` : ' (착륙 불가)'}
+                섹터 {(focusedPlanetSector ?? 0) + 1}
+                {focusedPlanet.canOrbit ? ` · 궤도 +${focusedPlanet.orbitReward.vp}VP` : ' · 발사 기지(궤도 불가)'}
+                {focusedPlanet.canLand ? ` · 착륙 +${focusedPlanet.landReward.vp}VP` : ''}
               </span>
             </div>
-            {onQuickScan && focusedPlanetSector !== null && (
-              <button
-                type="button"
-                className="solar-mini-btn"
-                onClick={() => onQuickScan(focusedPlanetSector)}
-              >
-                <Crosshair size={12} /> 스캔
-              </button>
-            )}
+            <div className="solar-mini-actions">
+              {mySpaceProbes.length > 0 && onQuickMove && activePlayer && activePlayer.move > 0 && focusedPlanetSector !== null && (
+                <button
+                  type="button"
+                  className="solar-mini-btn is-cyan"
+                  onClick={() => onQuickMove(mySpaceProbes[0].id, focusedPlanetSector)}
+                >
+                  <Rocket size={12} /> 이동
+                </button>
+              )}
+              {onQuickScan && focusedPlanetSector !== null && (
+                <button
+                  type="button"
+                  className="solar-mini-btn"
+                  onClick={() => onQuickScan(focusedPlanetSector)}
+                >
+                  <Crosshair size={12} /> 스캔
+                </button>
+              )}
+            </div>
           </div>
         ) : focusedSector ? (
           <div className="solar-detail-inner">

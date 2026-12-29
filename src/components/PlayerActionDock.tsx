@@ -32,7 +32,7 @@ import {
   TECH_PUBLICITY_COST,
 } from '../engine/setiEngine';
 import type { PlanetId, PlayerState, ResourceKey, SetiGameState } from '../types/seti';
-import { TRACE_META, assetUrl } from '../utils/assets';
+import { FREE_ACTION_LABEL_KO, TRACE_META, assetUrl } from '../utils/assets';
 import { SetiCardView } from './SetiCardView';
 
 export type DockTab = 'action' | 'hand' | 'row' | 'aliens' | 'tech';
@@ -255,11 +255,13 @@ export function PlayerActionDock({
                     const matchingPlanets = PLANETS.filter(
                       (pl) => getPlanetSector(pl, state.ringRotations) === pr.sectorIndex,
                     );
-                    const orbitTarget = pr.status === 'space' ? matchingPlanets.find((pl) => pl.canOrbit) : null;
-                    const landTarget =
+                    const orbitTargets = pr.status === 'space' ? matchingPlanets.filter((pl) => pl.canOrbit) : [];
+                    const landTargets =
                       pr.status === 'orbiter' && pr.planetId
-                        ? PLANETS.find((pl) => pl.id === pr.planetId && pl.canLand)
-                        : matchingPlanets.find((pl) => pl.canLand);
+                        ? PLANETS.filter((pl) => pl.id === pr.planetId && pl.canLand)
+                        : pr.status === 'space'
+                          ? matchingPlanets.filter((pl) => pl.canLand)
+                          : [];
                     const landCost = Math.max(
                       1,
                       LAND_ENERGY_COST -
@@ -297,26 +299,28 @@ export function PlayerActionDock({
                               </button>
                             </>
                           )}
-                          {orbitTarget && pr.status === 'space' && (
+                          {orbitTargets.map((pl) => (
                             <button
+                              key={`orb-${pl.id}`}
                               type="button"
                               className="seti-mini-btn is-cyan"
                               disabled={!canDoAction || player.credits < ORBIT_CREDIT_COST || player.energy < ORBIT_ENERGY_COST}
-                              onClick={() => onOrbitPlanet(pr.id, orbitTarget.id)}
+                              onClick={() => onOrbitPlanet(pr.id, pl.id)}
                             >
-                              {orbitTarget.nameKo} 궤도
+                              {pl.nameKo} 궤도
                             </button>
-                          )}
-                          {landTarget && pr.status !== 'lander' && (
+                          ))}
+                          {landTargets.map((pl) => (
                             <button
+                              key={`land-${pl.id}`}
                               type="button"
                               className="seti-mini-btn is-red"
                               disabled={!canDoAction || player.energy < landCost}
-                              onClick={() => onLandPlanet(pr.id, landTarget.id)}
+                              onClick={() => onLandPlanet(pr.id, pl.id)}
                             >
-                              {landTarget.nameKo} 착륙(⚡{landCost})
+                              {pl.nameKo} 착륙(⚡{landCost})
                             </button>
-                          )}
+                          ))}
                         </div>
                       </div>
                     );
@@ -393,7 +397,7 @@ export function PlayerActionDock({
                         disabled={!canDoAction}
                         onClick={() => onDiscardCard(cid)}
                       >
-                        버리기 (자유행동)
+                        버리기 ({FREE_ACTION_LABEL_KO[card.freeAction]})
                       </button>
                     </div>
                   );
@@ -535,7 +539,7 @@ export function PlayerActionDock({
         <button
           type="button"
           className="seti-foot-btn"
-          disabled={!canUndo}
+          disabled={!canUndo || !isMyTurn}
           onClick={onUndo}
         >
           <Undo2 size={14} /> 되돌리기

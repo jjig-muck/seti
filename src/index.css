@@ -802,7 +802,7 @@ select {
   position: relative;
   width: 100%;
   aspect-ratio: 150 / 209;
-  background-color: #1e293b;
+  background-color: #0b1120;
 }
 .seti-card--lg .seti-card-art {
   max-width: 220px;
@@ -912,7 +912,9 @@ select {
   height: 60px;
   border-radius: 10px;
   object-fit: cover;
+  object-position: center 45%;
   flex-shrink: 0;
+  background: #0b1120;
 }
 .seti-alien-meta {
   flex: 1;
@@ -1282,11 +1284,13 @@ select {
   font-size: 11px;
 }
 .seti-disc-img {
-  width: 140px;
-  height: 140px;
+  width: 132px;
+  height: 132px;
   border-radius: 16px;
   object-fit: cover;
+  object-position: center 45%;
   border: 2px solid var(--gold);
+  background: #0b1120;
 }
 .seti-disc-title {
   margin: 2px 0;
@@ -1400,7 +1404,9 @@ select {
   height: 60px;
   border-radius: 9px;
   object-fit: cover;
+  object-position: center 45%;
   flex-shrink: 0;
+  background: #0b1120;
 }
 .seti-guide-alien-info p {
   margin: 2px 0;
@@ -1467,6 +1473,10 @@ select {
 .seti-log-row.is-round {
   color: var(--gold);
   font-weight: 700;
+}
+.seti-log-row.is-rival {
+  color: #fdba74;
+  background: rgba(249, 115, 22, 0.14);
 }
 .seti-log-r {
   color: var(--cyan);

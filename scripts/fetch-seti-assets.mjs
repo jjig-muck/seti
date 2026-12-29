@@ -40,7 +40,55 @@ async function downloadOne(url, dest, tries = 3) {
   return 0;
 }
 
-function parseTsCards(source, kind) {
+function extractEffectsFromBlock(rawBlock) {
+  const effIdx = rawBlock.indexOf('effects:');
+  if (effIdx < 0) return undefined;
+  const effSection = rawBlock.slice(effIdx);
+
+  // 미션 요구조건(req: ...) 내부의 토큰은 보상이 아니므로 제외
+  const cleaned = effSection
+    .replace(/req:\s*\[[^\]]*\]/g, '')
+    .replace(/req:\s*e\.[A-Z0-9_]+\([^)]*\)/g, '')
+    .replace(/m\.QUICK_MISSION\(\s*\[[^\]]*\]/g, 'm.QUICK_MISSION([]');
+
+  const out = {};
+  const addNum = (key, val) => {
+    const n = Number.isFinite(val) && val > 0 ? Math.min(val, 12) : 1;
+    out[key] = (out[key] ?? 0) + n;
+  };
+  const parseArg = (argStr) => {
+    const m = argStr?.match(/^\s*(\d+)/);
+    return m ? Number(m[1]) : 1;
+  };
+
+  for (const m of cleaned.matchAll(/\be\.([A-Z0-9_]+)\s*\(([^)]*)\)/g)) {
+    const tok = m[1];
+    const val = parseArg(m[2]);
+    if (tok === 'CREDIT') addNum('credits', val);
+    else if (tok === 'ENERGY') addNum('energy', val);
+    else if (tok === 'DATA') addNum('data', val);
+    else if (tok === 'PUBLICITY') addNum('publicity', val);
+    else if (tok === 'MOVE') addNum('move', val);
+    else if (tok === 'SCORE') addNum('vp', val);
+    else if (tok === 'CARD' || tok === 'CARD_ANY') addNum('draw', val);
+    else if (tok.startsWith('SIGNAL_') || tok === 'SCAN') addNum('scan', val);
+    else if (tok === 'LAUNCH') out.launchProbe = true;
+    else if (tok === 'ROTATE') out.rotateSolar = true;
+    else if (tok === 'TRACE_YELLOW' || tok === 'ORGANELLE_YELLOW') addNum('traceYellow', val);
+    else if (tok === 'TRACE_BLUE' || tok === 'ORGANELLE_BLUE') addNum('traceBlue', val);
+    else if (tok === 'TRACE_RED' || tok === 'ORGANELLE_RED') addNum('traceRed', val);
+    else if (tok === 'TRACE_ANY') addNum('traceYellow', 1);
+    else if (tok === 'INCOME') {
+      if (/CREDIT/i.test(m[2])) addNum('incomeCredits', 1);
+      else if (/ENERGY/i.test(m[2])) addNum('incomeEnergy', 1);
+      else if (/CARD/i.test(m[2])) addNum('incomeCards', 1);
+    }
+  }
+
+  return Object.keys(out).length > 0 ? out : undefined;
+}
+
+function parseTsCards(source, kind, idPrefix) {
   const cards = [];
   // 객체 블록을 정규식으로 안전 추출
   const blocks = source.split(/\n\s*\{\s*\n\s*id:\s*/).slice(1);
@@ -49,11 +97,12 @@ function parseTsCards(source, kind) {
     const nameM = rawBlock.match(/name:\s*'([^']+)'/);
     if (!idM || !nameM) continue;
     const id = idM[1];
-    const name = nameM[1];
+    const rawName = nameM[1];
+    const name = rawName === 'sa.glyphids-title' ? `Glyphid Cipher (${id})` : rawName;
     const priceM = rawBlock.match(/price:\s*(\d+)/);
     const incomeM = rawBlock.match(/income:\s*EResource\.([A-Z_]+)/);
     const sectorM = rawBlock.match(/sector:\s*ESector\.([A-Z_]+)/);
-    const freeM = rawBlock.match(/freeAction:\s*\[\s*\{\s*type:\s*EResource\.([A-Z_]+)/);
+    const freeM = rawBlock.match(/freeAction:\s*\[\s*\{\s*type:\s*(?:EResource|EAlienIcon)\.([A-Z_]+)/);
     const alienM = rawBlock.match(/alien:\s*EAlienType\.([A-Z_]+)/);
     const posM = rawBlock.match(/position:\s*\{\s*src:\s*'([^']+)',\s*row:\s*(\d+),\s*col:\s*(\d+)\s*\}/);
     const imgM = rawBlock.match(/image:\s*'([^']+)'/);
@@ -63,10 +112,17 @@ function parseTsCards(source, kind) {
     const sector = ['red', 'blue', 'yellow', 'black'].includes(normSector) ? normSector : 'blue';
     const freeRaw = freeM?.[1] ?? 'MOVE';
     const freeAction =
-      freeRaw === 'PUBLICITY' ? 'publicity' : freeRaw === 'DATA' ? 'data' : freeRaw === 'CREDIT' ? 'credit' : 'move';
+      freeRaw === 'PUBLICITY' || freeRaw === 'GLYPH_YELLOW' || freeRaw === 'GLYPH_RED' || freeRaw === 'GLYPH_ORANGE'
+        ? 'publicity'
+        : freeRaw === 'DATA' || freeRaw.startsWith('GLYPH_')
+          ? 'data'
+          : freeRaw === 'CREDIT' || freeRaw === 'SCORE'
+            ? 'credit'
+            : 'move';
 
+    const prefix = idPrefix ?? (kind === 'base' ? 'b' : kind === 'alien' ? 'a' : 'sa');
     const entry = {
-      id: `${kind === 'base' ? 'b' : kind === 'alien' ? 'a' : 'sa'}_${id.replace(/[^a-zA-Z0-9_]/g, '_')}`,
+      id: `${prefix}_${id.replace(/[^a-zA-Z0-9_]/g, '_')}`,
       rawId: id,
       nameEn: name,
       kind,
@@ -76,6 +132,9 @@ function parseTsCards(source, kind) {
       freeAction,
       alienId: alienM ? alienM[1].toLowerCase() : undefined,
     };
+
+    const parsedEffects = extractEffectsFromBlock(rawBlock);
+    if (parsedEffects) entry.parsedEffects = parsedEffects;
 
     if (posM) {
       entry.sheet = posM[1].replace(/^\/seti-assets\//, '');
@@ -158,17 +217,18 @@ async function main() {
   }
   console.log(`에셋 완료! ${jobs.length}개 (캐시 ${skipped}개, 총 ${(totalBytes / (1024 * 1024)).toFixed(1)} MB)`);
 
-  // 카드 DB 3종 파싱 & 매니페스트 생성
+  // 카드 DB 4종 파싱 & 매니페스트 생성 (본판 + 외계인 + 우주기관 외계인[아메바·글리피드] + 우주기관)
   console.log('카드 좌표 매니페스트 생성 중...');
-  const [baseSrc, alienSrc, saSrc] = await Promise.all([
+  const [baseSrc, alienSrc, saAlienSrc, saSrc] = await Promise.all([
     fetchText('packages/common/src/data/baseCards.ts'),
     fetchText('packages/common/src/data/alienCards.ts'),
+    fetchText('packages/common/src/data/spaceAgencyAliens.ts'),
     fetchText('packages/common/src/data/spaceAgencyCards.ts'),
   ]);
 
-  const baseCards = parseTsCards(baseSrc, 'base');
-  const alienCards = parseTsCards(alienSrc, 'alien');
-  const saCards = parseTsCards(saSrc, 'space_agency').filter((c) => {
+  const baseCards = parseTsCards(baseSrc, 'base', 'b');
+  const alienCards = [...parseTsCards(alienSrc, 'alien', 'a'), ...parseTsCards(saAlienSrc, 'alien', 'asa')];
+  const saCards = parseTsCards(saSrc, 'space_agency', 'sa').filter((c) => {
     return c.imagePath ? fs.existsSync(path.join(OUT, c.imagePath)) : true;
   });
 
@@ -192,7 +252,54 @@ async function main() {
 
   const manifest = { base: baseCards, alien: alienCards, spaceAgency: saCards, sheetBounds };
   fs.writeFileSync(path.join(OUT, 'seti_cards_manifest.json'), JSON.stringify(manifest, null, 2));
-  console.log(`매니페스트 완료: 본판 ${baseCards.length}장 · 외계인 ${alienCards.length}장 · 우주기관 ${saCards.length}장`);
+
+  // TypeScript 매니페스트 데이터 모듈 자동 갱신
+  const allCards = [...baseCards, ...alienCards, ...saCards];
+  const tsContent = `// fetch-seti-assets.mjs에서 자동 추출된 실물 카드 ${allCards.length}장 좌표·효과 매니페스트
+export interface RawManifestEffects {
+  credits?: number;
+  energy?: number;
+  data?: number;
+  publicity?: number;
+  move?: number;
+  vp?: number;
+  draw?: number;
+  scan?: number;
+  launchProbe?: boolean;
+  rotateSolar?: boolean;
+  traceYellow?: number;
+  traceBlue?: number;
+  traceRed?: number;
+  incomeCredits?: number;
+  incomeEnergy?: number;
+  incomeCards?: number;
+}
+export interface RawManifestCard {
+  id: string;
+  rawId: string;
+  nameEn: string;
+  kind: 'base' | 'alien' | 'space_agency';
+  cost: number;
+  income: 'credits' | 'energy' | 'card';
+  sector: 'red' | 'blue' | 'yellow' | 'black';
+  freeAction: 'move' | 'publicity' | 'data' | 'credit';
+  alienId?: string;
+  sheet?: string;
+  row?: number;
+  col?: number;
+  cols?: number;
+  rows?: number;
+  imagePath?: string;
+  parsedEffects?: RawManifestEffects;
+}
+export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = ${JSON.stringify(allCards, null, 2)};
+`;
+  const tsOut = path.resolve(process.cwd(), 'src', 'data', 'setiManifestData.ts');
+  fs.writeFileSync(tsOut, tsContent);
+
+  console.log(
+    `매니페스트 완료: 본판 ${baseCards.length}장 · 외계인 ${alienCards.length}장 · 우주기관 ${saCards.length}장 (총 ${allCards.length}장)`,
+  );
   console.log('시트 경계:', sheetBounds);
 }
 

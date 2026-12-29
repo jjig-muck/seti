@@ -204,7 +204,7 @@ export type GamePhase = 'setup' | 'action' | 'round_end' | 'game_over';
 export interface LogEntry {
   id: number;
   round: number;
-  tone: 'info' | 'good' | 'warn' | 'alien' | 'solar' | 'rival';
+  tone: 'info' | 'good' | 'warn' | 'alien' | 'solar' | 'rival' | 'round';
   message: string;
 }
 

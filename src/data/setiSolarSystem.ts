@@ -16,8 +16,8 @@ export const PLANETS: readonly PlanetDef[] = [
   },
   {
     id: 'earth', nameKo: '지구', ring: 1, baseSector: 0, colorHex: '#38bdf8', radiusRatio: 0.43,
-    canOrbit: true, canLand: false,
-    orbitReward: { vp: 1, publicity: 1, draw: 1 },
+    canOrbit: false, canLand: false,
+    orbitReward: { vp: 0 },
     landReward: { vp: 0 },
   },
   {

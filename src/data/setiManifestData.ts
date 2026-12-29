@@ -1,4 +1,22 @@
-// fetch-seti-assets.mjs에서 자동 추출된 실물 카드 236장 좌표 매니페스트
+// fetch-seti-assets.mjs에서 자동 추출된 실물 카드 256장 좌표·효과 매니페스트
+export interface RawManifestEffects {
+  credits?: number;
+  energy?: number;
+  data?: number;
+  publicity?: number;
+  move?: number;
+  vp?: number;
+  draw?: number;
+  scan?: number;
+  launchProbe?: boolean;
+  rotateSolar?: boolean;
+  traceYellow?: number;
+  traceBlue?: number;
+  traceRed?: number;
+  incomeCredits?: number;
+  incomeEnergy?: number;
+  incomeCards?: number;
+}
 export interface RawManifestCard {
   id: string;
   rawId: string;
@@ -15,6 +33,7 @@ export interface RawManifestCard {
   cols?: number;
   rows?: number;
   imagePath?: string;
+  parsedEffects?: RawManifestEffects;
 }
 export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
   {
@@ -26,6 +45,11 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "blue",
     "freeAction": "move",
+    "parsedEffects": {
+      "scan": 2,
+      "vp": 4,
+      "publicity": 1
+    },
     "sheet": "cards/cards-1.webp",
     "row": 0,
     "col": 0,
@@ -41,6 +65,11 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "blue",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "energy": 1,
+      "data": 1,
+      "move": 1
+    },
     "sheet": "cards/cards-1.webp",
     "row": 0,
     "col": 1,
@@ -56,6 +85,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "red",
     "freeAction": "data",
+    "parsedEffects": {
+      "scan": 4
+    },
     "sheet": "cards/cards-1.webp",
     "row": 0,
     "col": 2,
@@ -71,6 +103,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "blue",
     "freeAction": "move",
+    "parsedEffects": {
+      "rotateSolar": true,
+      "data": 2
+    },
     "sheet": "cards/cards-1.webp",
     "row": 0,
     "col": 3,
@@ -86,6 +122,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "red",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "scan": 2
+    },
     "sheet": "cards/cards-1.webp",
     "row": 0,
     "col": 4,
@@ -101,6 +140,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "yellow",
     "freeAction": "move",
+    "parsedEffects": {
+      "scan": 2
+    },
     "sheet": "cards/cards-1.webp",
     "row": 0,
     "col": 5,
@@ -131,6 +173,11 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "blue",
     "freeAction": "data",
+    "parsedEffects": {
+      "rotateSolar": true,
+      "vp": 2,
+      "draw": 1
+    },
     "sheet": "cards/cards-1.webp",
     "row": 0,
     "col": 7,
@@ -146,6 +193,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "yellow",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "scan": 1
+    },
     "sheet": "cards/cards-1.webp",
     "row": 0,
     "col": 8,
@@ -161,6 +211,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "red",
     "freeAction": "move",
+    "parsedEffects": {
+      "data": 3
+    },
     "sheet": "cards/cards-1.webp",
     "row": 0,
     "col": 9,
@@ -176,6 +229,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "red",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "move": 1
+    },
     "sheet": "cards/cards-1.webp",
     "row": 1,
     "col": 0,
@@ -191,6 +247,12 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "red",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "rotateSolar": true,
+      "traceBlue": 3,
+      "vp": 3,
+      "data": 1
+    },
     "sheet": "cards/cards-1.webp",
     "row": 1,
     "col": 1,
@@ -206,6 +268,11 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "blue",
     "freeAction": "move",
+    "parsedEffects": {
+      "vp": 3,
+      "data": 1,
+      "draw": 1
+    },
     "sheet": "cards/cards-1.webp",
     "row": 1,
     "col": 2,
@@ -221,6 +288,11 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "blue",
     "freeAction": "move",
+    "parsedEffects": {
+      "scan": 1,
+      "vp": 2,
+      "publicity": 1
+    },
     "sheet": "cards/cards-1.webp",
     "row": 1,
     "col": 4,
@@ -236,6 +308,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "yellow",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "move": 1,
+      "scan": 1
+    },
     "sheet": "cards/cards-1.webp",
     "row": 1,
     "col": 5,
@@ -251,6 +327,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "blue",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "move": 1,
+      "scan": 1
+    },
     "sheet": "cards/cards-1.webp",
     "row": 1,
     "col": 6,
@@ -266,6 +346,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "red",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "move": 1,
+      "scan": 1
+    },
     "sheet": "cards/cards-1.webp",
     "row": 1,
     "col": 7,
@@ -281,6 +365,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "red",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "scan": 1,
+      "data": 1
+    },
     "sheet": "cards/cards-1.webp",
     "row": 1,
     "col": 8,
@@ -296,6 +384,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "black",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "move": 3
+    },
     "sheet": "cards/cards-1.webp",
     "row": 1,
     "col": 9,
@@ -311,6 +402,12 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "red",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "launchProbe": true,
+      "draw": 1,
+      "vp": 6,
+      "publicity": 1
+    },
     "sheet": "cards/cards-1.webp",
     "row": 2,
     "col": 0,
@@ -326,6 +423,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "blue",
     "freeAction": "move",
+    "parsedEffects": {
+      "scan": 2,
+      "publicity": 2
+    },
     "sheet": "cards/cards-1.webp",
     "row": 2,
     "col": 1,
@@ -356,6 +457,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "yellow",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "move": 2
+    },
     "sheet": "cards/cards-1.webp",
     "row": 2,
     "col": 3,
@@ -371,6 +475,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "black",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "move": 3
+    },
     "sheet": "cards/cards-1.webp",
     "row": 2,
     "col": 4,
@@ -386,6 +493,11 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "blue",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "publicity": 1,
+      "data": 1,
+      "move": 1
+    },
     "sheet": "cards/cards-1.webp",
     "row": 2,
     "col": 5,
@@ -416,6 +528,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "blue",
     "freeAction": "move",
+    "parsedEffects": {
+      "scan": 1
+    },
     "sheet": "cards/cards-1.webp",
     "row": 2,
     "col": 7,
@@ -446,6 +561,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "red",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "rotateSolar": true,
+      "traceBlue": 1
+    },
     "sheet": "cards/cards-1.webp",
     "row": 2,
     "col": 9,
@@ -461,6 +580,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "blue",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "draw": 1,
+      "rotateSolar": true
+    },
     "sheet": "cards/cards-1.webp",
     "row": 3,
     "col": 0,
@@ -491,6 +614,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "blue",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "rotateSolar": true
+    },
     "sheet": "cards/cards-1.webp",
     "row": 3,
     "col": 2,
@@ -536,6 +662,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "black",
     "freeAction": "data",
+    "parsedEffects": {
+      "traceYellow": 1
+    },
     "sheet": "cards/cards-1.webp",
     "row": 3,
     "col": 5,
@@ -551,6 +680,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "yellow",
     "freeAction": "move",
+    "parsedEffects": {
+      "launchProbe": true,
+      "publicity": 1
+    },
     "sheet": "cards/cards-1.webp",
     "row": 3,
     "col": 6,
@@ -566,6 +699,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "black",
     "freeAction": "move",
+    "parsedEffects": {
+      "scan": 2,
+      "rotateSolar": true
+    },
     "sheet": "cards/cards-1.webp",
     "row": 3,
     "col": 7,
@@ -581,6 +718,11 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "red",
     "freeAction": "move",
+    "parsedEffects": {
+      "data": 2,
+      "publicity": 2,
+      "vp": 4
+    },
     "sheet": "cards/cards-1.webp",
     "row": 3,
     "col": 8,
@@ -596,6 +738,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "red",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "rotateSolar": true
+    },
     "sheet": "cards/cards-1.webp",
     "row": 3,
     "col": 9,
@@ -641,6 +786,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "yellow",
     "freeAction": "move",
+    "parsedEffects": {
+      "data": 3,
+      "rotateSolar": true
+    },
     "sheet": "cards/cards-1.webp",
     "row": 4,
     "col": 2,
@@ -656,6 +805,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "red",
     "freeAction": "move",
+    "parsedEffects": {
+      "publicity": 1,
+      "data": 1
+    },
     "sheet": "cards/cards-1.webp",
     "row": 4,
     "col": 3,
@@ -671,6 +824,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "red",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "scan": 1
+    },
     "sheet": "cards/cards-1.webp",
     "row": 4,
     "col": 4,
@@ -686,6 +842,11 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "yellow",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "rotateSolar": true,
+      "vp": 2,
+      "energy": 1
+    },
     "sheet": "cards/cards-1.webp",
     "row": 4,
     "col": 5,
@@ -716,6 +877,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "yellow",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "draw": 1
+    },
     "sheet": "cards/cards-1.webp",
     "row": 4,
     "col": 7,
@@ -731,6 +895,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "yellow",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "move": 2
+    },
     "sheet": "cards/cards-1.webp",
     "row": 4,
     "col": 8,
@@ -761,6 +928,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "black",
     "freeAction": "move",
+    "parsedEffects": {
+      "scan": 1,
+      "traceRed": 4
+    },
     "sheet": "cards/cards-1.webp",
     "row": 5,
     "col": 0,
@@ -791,6 +962,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "red",
     "freeAction": "move",
+    "parsedEffects": {
+      "scan": 1,
+      "publicity": 2
+    },
     "sheet": "cards/cards-1.webp",
     "row": 5,
     "col": 2,
@@ -806,6 +981,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "red",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "move": 1
+    },
     "sheet": "cards/cards-1.webp",
     "row": 5,
     "col": 3,
@@ -836,6 +1014,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "red",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "energy": 1,
+      "rotateSolar": true
+    },
     "sheet": "cards/cards-1.webp",
     "row": 5,
     "col": 5,
@@ -851,6 +1033,12 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "red",
     "freeAction": "data",
+    "parsedEffects": {
+      "publicity": 1,
+      "credits": 1,
+      "draw": 1,
+      "vp": 5
+    },
     "sheet": "cards/cards-1.webp",
     "row": 5,
     "col": 6,
@@ -866,6 +1054,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "yellow",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "move": 1
+    },
     "sheet": "cards/cards-1.webp",
     "row": 5,
     "col": 7,
@@ -881,6 +1072,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "yellow",
     "freeAction": "data",
+    "parsedEffects": {
+      "publicity": 4
+    },
     "sheet": "cards/cards-1.webp",
     "row": 5,
     "col": 8,
@@ -896,6 +1090,12 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "red",
     "freeAction": "data",
+    "parsedEffects": {
+      "launchProbe": true,
+      "data": 1,
+      "vp": 7,
+      "publicity": 1
+    },
     "sheet": "cards/cards-1.webp",
     "row": 5,
     "col": 9,
@@ -911,6 +1111,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "blue",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "scan": 2,
+      "vp": 4
+    },
     "sheet": "cards/cards-1.webp",
     "row": 6,
     "col": 0,
@@ -926,6 +1130,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "blue",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "move": 2
+    },
     "sheet": "cards/cards-1.webp",
     "row": 6,
     "col": 1,
@@ -941,6 +1148,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "red",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "scan": 2
+    },
     "sheet": "cards/cards-1.webp",
     "row": 6,
     "col": 2,
@@ -956,6 +1166,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "blue",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "move": 1
+    },
     "sheet": "cards/cards-1.webp",
     "row": 6,
     "col": 3,
@@ -971,6 +1184,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "black",
     "freeAction": "move",
+    "parsedEffects": {
+      "data": 1,
+      "rotateSolar": true
+    },
     "sheet": "cards/cards-1.webp",
     "row": 6,
     "col": 4,
@@ -986,6 +1203,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "red",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "move": 4
+    },
     "sheet": "cards/cards-1.webp",
     "row": 6,
     "col": 5,
@@ -1001,6 +1221,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "blue",
     "freeAction": "data",
+    "parsedEffects": {
+      "publicity": 3,
+      "traceYellow": 1
+    },
     "sheet": "cards/cards-1.webp",
     "row": 6,
     "col": 6,
@@ -1016,6 +1240,12 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "red",
     "freeAction": "move",
+    "parsedEffects": {
+      "data": 1,
+      "scan": 1,
+      "vp": 3,
+      "draw": 1
+    },
     "sheet": "cards/cards-1.webp",
     "row": 6,
     "col": 7,
@@ -1031,6 +1261,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "yellow",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "launchProbe": true
+    },
     "sheet": "cards/cards-1.webp",
     "row": 6,
     "col": 8,
@@ -1046,6 +1279,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "yellow",
     "freeAction": "data",
+    "parsedEffects": {
+      "energy": 1,
+      "rotateSolar": true
+    },
     "sheet": "cards/cards-1.webp",
     "row": 6,
     "col": 9,
@@ -1061,6 +1298,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "blue",
     "freeAction": "move",
+    "parsedEffects": {
+      "draw": 1,
+      "publicity": 1
+    },
     "sheet": "cards/cards-2.webp",
     "row": 0,
     "col": 0,
@@ -1076,6 +1317,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "blue",
     "freeAction": "move",
+    "parsedEffects": {
+      "scan": 2,
+      "vp": 4
+    },
     "sheet": "cards/cards-2.webp",
     "row": 0,
     "col": 1,
@@ -1091,6 +1336,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "yellow",
     "freeAction": "data",
+    "parsedEffects": {
+      "move": 2
+    },
     "sheet": "cards/cards-2.webp",
     "row": 0,
     "col": 2,
@@ -1106,6 +1354,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "red",
     "freeAction": "move",
+    "parsedEffects": {
+      "publicity": 1,
+      "data": 2
+    },
     "sheet": "cards/cards-2.webp",
     "row": 0,
     "col": 3,
@@ -1121,6 +1373,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "yellow",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "scan": 2,
+      "vp": 4
+    },
     "sheet": "cards/cards-2.webp",
     "row": 0,
     "col": 4,
@@ -1136,6 +1392,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "red",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "move": 2
+    },
     "sheet": "cards/cards-2.webp",
     "row": 0,
     "col": 5,
@@ -1151,6 +1410,12 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "yellow",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "launchProbe": true,
+      "move": 1,
+      "vp": 7,
+      "publicity": 1
+    },
     "sheet": "cards/cards-2.webp",
     "row": 0,
     "col": 6,
@@ -1166,6 +1431,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "yellow",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "publicity": 1,
+      "data": 3
+    },
     "sheet": "cards/cards-2.webp",
     "row": 0,
     "col": 7,
@@ -1181,6 +1450,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "blue",
     "freeAction": "data",
+    "parsedEffects": {
+      "publicity": 2
+    },
     "sheet": "cards/cards-2.webp",
     "row": 0,
     "col": 8,
@@ -1196,6 +1468,11 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "blue",
     "freeAction": "move",
+    "parsedEffects": {
+      "energy": 1,
+      "publicity": 1,
+      "draw": 1
+    },
     "sheet": "cards/cards-2.webp",
     "row": 0,
     "col": 9,
@@ -1211,6 +1488,11 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "yellow",
     "freeAction": "data",
+    "parsedEffects": {
+      "publicity": 2,
+      "vp": 5,
+      "draw": 1
+    },
     "sheet": "cards/cards-2.webp",
     "row": 1,
     "col": 0,
@@ -1226,6 +1508,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "yellow",
     "freeAction": "data",
+    "parsedEffects": {
+      "publicity": 2
+    },
     "sheet": "cards/cards-2.webp",
     "row": 1,
     "col": 1,
@@ -1241,6 +1526,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "blue",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "draw": 4
+    },
     "sheet": "cards/cards-2.webp",
     "row": 1,
     "col": 2,
@@ -1256,6 +1544,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "blue",
     "freeAction": "move",
+    "parsedEffects": {
+      "publicity": 1,
+      "scan": 1
+    },
     "sheet": "cards/cards-2.webp",
     "row": 1,
     "col": 3,
@@ -1271,6 +1563,11 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "black",
     "freeAction": "data",
+    "parsedEffects": {
+      "rotateSolar": true,
+      "vp": 5,
+      "draw": 1
+    },
     "sheet": "cards/cards-2.webp",
     "row": 1,
     "col": 4,
@@ -1286,6 +1583,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "red",
     "freeAction": "data",
+    "parsedEffects": {
+      "rotateSolar": true,
+      "traceRed": 1
+    },
     "sheet": "cards/cards-2.webp",
     "row": 1,
     "col": 5,
@@ -1301,6 +1602,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "red",
     "freeAction": "data",
+    "parsedEffects": {
+      "launchProbe": true
+    },
     "sheet": "cards/cards-2.webp",
     "row": 1,
     "col": 6,
@@ -1346,6 +1650,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "yellow",
     "freeAction": "move",
+    "parsedEffects": {
+      "scan": 1
+    },
     "sheet": "cards/cards-2.webp",
     "row": 1,
     "col": 9,
@@ -1376,6 +1683,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "yellow",
     "freeAction": "move",
+    "parsedEffects": {
+      "data": 1,
+      "vp": 4
+    },
     "sheet": "cards/cards-2.webp",
     "row": 2,
     "col": 1,
@@ -1391,6 +1702,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "blue",
     "freeAction": "data",
+    "parsedEffects": {
+      "rotateSolar": true
+    },
     "sheet": "cards/cards-2.webp",
     "row": 2,
     "col": 2,
@@ -1406,6 +1720,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "red",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "draw": 1
+    },
     "sheet": "cards/cards-2.webp",
     "row": 2,
     "col": 3,
@@ -1421,6 +1738,11 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "yellow",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "rotateSolar": true,
+      "vp": 3,
+      "data": 1
+    },
     "sheet": "cards/cards-2.webp",
     "row": 2,
     "col": 4,
@@ -1436,6 +1758,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "yellow",
     "freeAction": "data",
+    "parsedEffects": {
+      "scan": 3
+    },
     "sheet": "cards/cards-2.webp",
     "row": 2,
     "col": 5,
@@ -1451,6 +1776,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "red",
     "freeAction": "data",
+    "parsedEffects": {
+      "publicity": 7
+    },
     "sheet": "cards/cards-2.webp",
     "row": 2,
     "col": 6,
@@ -1466,6 +1794,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "yellow",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "launchProbe": true
+    },
     "sheet": "cards/cards-2.webp",
     "row": 2,
     "col": 7,
@@ -1481,6 +1812,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "red",
     "freeAction": "data",
+    "parsedEffects": {
+      "publicity": 3
+    },
     "sheet": "cards/cards-2.webp",
     "row": 2,
     "col": 8,
@@ -1496,6 +1830,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "yellow",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "scan": 2
+    },
     "sheet": "cards/cards-2.webp",
     "row": 2,
     "col": 9,
@@ -1511,6 +1848,11 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "yellow",
     "freeAction": "move",
+    "parsedEffects": {
+      "rotateSolar": true,
+      "vp": 3,
+      "energy": 1
+    },
     "sheet": "cards/cards-2.webp",
     "row": 3,
     "col": 0,
@@ -1526,6 +1868,11 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "yellow",
     "freeAction": "move",
+    "parsedEffects": {
+      "scan": 2,
+      "vp": 4,
+      "publicity": 1
+    },
     "sheet": "cards/cards-2.webp",
     "row": 3,
     "col": 1,
@@ -1541,6 +1888,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "black",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "rotateSolar": true
+    },
     "sheet": "cards/cards-2.webp",
     "row": 3,
     "col": 2,
@@ -1556,6 +1906,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "red",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "rotateSolar": true,
+      "data": 2
+    },
     "sheet": "cards/cards-2.webp",
     "row": 3,
     "col": 3,
@@ -1571,6 +1925,11 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "blue",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "launchProbe": true,
+      "vp": 3,
+      "data": 1
+    },
     "sheet": "cards/cards-2.webp",
     "row": 3,
     "col": 4,
@@ -1601,6 +1960,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "blue",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "scan": 2,
+      "vp": 4
+    },
     "sheet": "cards/cards-2.webp",
     "row": 3,
     "col": 6,
@@ -1616,6 +1979,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "red",
     "freeAction": "data",
+    "parsedEffects": {
+      "move": 3
+    },
     "sheet": "cards/cards-2.webp",
     "row": 3,
     "col": 7,
@@ -1631,6 +1997,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "blue",
     "freeAction": "data",
+    "parsedEffects": {
+      "rotateSolar": true
+    },
     "sheet": "cards/cards-2.webp",
     "row": 3,
     "col": 8,
@@ -1646,6 +2015,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "black",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "data": 2
+    },
     "sheet": "cards/cards-2.webp",
     "row": 3,
     "col": 9,
@@ -1661,6 +2033,12 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "red",
     "freeAction": "data",
+    "parsedEffects": {
+      "publicity": 1,
+      "data": 2,
+      "draw": 1,
+      "vp": 4
+    },
     "sheet": "cards/cards-2.webp",
     "row": 4,
     "col": 0,
@@ -1691,6 +2069,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "blue",
     "freeAction": "move",
+    "parsedEffects": {
+      "rotateSolar": true,
+      "traceYellow": 1
+    },
     "sheet": "cards/cards-2.webp",
     "row": 4,
     "col": 2,
@@ -1706,6 +2088,11 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "red",
     "freeAction": "move",
+    "parsedEffects": {
+      "scan": 2,
+      "vp": 4,
+      "publicity": 1
+    },
     "sheet": "cards/cards-2.webp",
     "row": 4,
     "col": 3,
@@ -1721,6 +2108,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "blue",
     "freeAction": "data",
+    "parsedEffects": {
+      "publicity": 2
+    },
     "sheet": "cards/cards-2.webp",
     "row": 4,
     "col": 4,
@@ -1736,6 +2126,11 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "yellow",
     "freeAction": "data",
+    "parsedEffects": {
+      "launchProbe": true,
+      "move": 1,
+      "credits": 1
+    },
     "sheet": "cards/cards-2.webp",
     "row": 4,
     "col": 5,
@@ -1751,6 +2146,12 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "black",
     "freeAction": "move",
+    "parsedEffects": {
+      "launchProbe": true,
+      "publicity": 2,
+      "vp": 3,
+      "credits": 1
+    },
     "sheet": "cards/cards-2.webp",
     "row": 4,
     "col": 6,
@@ -1766,6 +2167,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "blue",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "scan": 3
+    },
     "sheet": "cards/cards-2.webp",
     "row": 4,
     "col": 7,
@@ -1781,6 +2185,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "red",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "launchProbe": true,
+      "rotateSolar": true
+    },
     "sheet": "cards/cards-2.webp",
     "row": 4,
     "col": 8,
@@ -1796,6 +2204,11 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "yellow",
     "freeAction": "move",
+    "parsedEffects": {
+      "vp": 2,
+      "draw": 1,
+      "publicity": 2
+    },
     "sheet": "cards/cards-2.webp",
     "row": 4,
     "col": 9,
@@ -1811,6 +2224,12 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "yellow",
     "freeAction": "move",
+    "parsedEffects": {
+      "publicity": 1,
+      "data": 1,
+      "draw": 1,
+      "traceYellow": 4
+    },
     "sheet": "cards/cards-2.webp",
     "row": 5,
     "col": 0,
@@ -1826,6 +2245,11 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "red",
     "freeAction": "data",
+    "parsedEffects": {
+      "draw": 1,
+      "publicity": 1,
+      "data": 1
+    },
     "sheet": "cards/cards-2.webp",
     "row": 5,
     "col": 1,
@@ -1841,6 +2265,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "yellow",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "scan": 3
+    },
     "sheet": "cards/cards-2.webp",
     "row": 5,
     "col": 2,
@@ -1856,6 +2283,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "blue",
     "freeAction": "data",
+    "parsedEffects": {
+      "move": 2
+    },
     "sheet": "cards/cards-2.webp",
     "row": 5,
     "col": 3,
@@ -1871,6 +2301,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "blue",
     "freeAction": "data",
+    "parsedEffects": {
+      "move": 1
+    },
     "sheet": "cards/cards-2.webp",
     "row": 5,
     "col": 4,
@@ -1886,6 +2319,11 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "blue",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "launchProbe": true,
+      "vp": 4,
+      "data": 1
+    },
     "sheet": "cards/cards-2.webp",
     "row": 5,
     "col": 5,
@@ -1901,6 +2339,11 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "red",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "launchProbe": true,
+      "vp": 3,
+      "draw": 1
+    },
     "sheet": "cards/cards-2.webp",
     "row": 5,
     "col": 6,
@@ -1916,6 +2359,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "red",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "scan": 1
+    },
     "sheet": "cards/cards-2.webp",
     "row": 5,
     "col": 7,
@@ -1931,6 +2377,11 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "blue",
     "freeAction": "move",
+    "parsedEffects": {
+      "launchProbe": true,
+      "publicity": 2,
+      "vp": 7
+    },
     "sheet": "cards/cards-2.webp",
     "row": 5,
     "col": 8,
@@ -1946,6 +2397,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "red",
     "freeAction": "move",
+    "parsedEffects": {
+      "scan": 2,
+      "vp": 4
+    },
     "sheet": "cards/cards-2.webp",
     "row": 5,
     "col": 9,
@@ -1961,6 +2416,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "yellow",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "move": 2
+    },
     "sheet": "cards/cards-2.webp",
     "row": 6,
     "col": 0,
@@ -1976,6 +2434,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "red",
     "freeAction": "move",
+    "parsedEffects": {
+      "scan": 1
+    },
     "sheet": "cards/cards-2.webp",
     "row": 6,
     "col": 1,
@@ -1991,6 +2452,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "yellow",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "scan": 2
+    },
     "sheet": "cards/cards-2.webp",
     "row": 6,
     "col": 2,
@@ -2006,6 +2470,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "yellow",
     "freeAction": "move",
+    "parsedEffects": {
+      "energy": 1,
+      "credits": 1
+    },
     "sheet": "cards/cards-2.webp",
     "row": 6,
     "col": 3,
@@ -2021,6 +2489,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "yellow",
     "freeAction": "data",
+    "parsedEffects": {
+      "rotateSolar": true,
+      "vp": 9
+    },
     "sheet": "cards/cards-2.webp",
     "row": 6,
     "col": 4,
@@ -2036,6 +2508,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "blue",
     "freeAction": "move",
+    "parsedEffects": {
+      "publicity": 1,
+      "scan": 2
+    },
     "sheet": "cards/cards-2.webp",
     "row": 6,
     "col": 5,
@@ -2051,6 +2527,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "blue",
     "freeAction": "move",
+    "parsedEffects": {
+      "publicity": 1,
+      "rotateSolar": true
+    },
     "sheet": "cards/cards-2.webp",
     "row": 6,
     "col": 6,
@@ -2066,6 +2546,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "red",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "launchProbe": true,
+      "energy": 1
+    },
     "sheet": "cards/cards-2.webp",
     "row": 6,
     "col": 7,
@@ -2096,6 +2580,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "blue",
     "freeAction": "data",
+    "parsedEffects": {
+      "publicity": 2,
+      "vp": 5
+    },
     "sheet": "cards/cards-2.webp",
     "row": 6,
     "col": 9,
@@ -2112,6 +2600,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "sector": "yellow",
     "freeAction": "publicity",
     "alienId": "anomalies",
+    "parsedEffects": {
+      "scan": 1
+    },
     "sheet": "aliens/anomalies.webp",
     "row": 0,
     "col": 0,
@@ -2126,8 +2617,12 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "cost": 1,
     "income": "card",
     "sector": "yellow",
-    "freeAction": "move",
+    "freeAction": "credit",
     "alienId": "anomalies",
+    "parsedEffects": {
+      "vp": 3,
+      "publicity": 2
+    },
     "sheet": "aliens/anomalies.webp",
     "row": 0,
     "col": 1,
@@ -2144,6 +2639,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "sector": "red",
     "freeAction": "publicity",
     "alienId": "anomalies",
+    "parsedEffects": {
+      "move": 5
+    },
     "sheet": "aliens/anomalies.webp",
     "row": 0,
     "col": 2,
@@ -2158,8 +2656,14 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "cost": 1,
     "income": "credits",
     "sector": "yellow",
-    "freeAction": "move",
+    "freeAction": "credit",
     "alienId": "anomalies",
+    "parsedEffects": {
+      "publicity": 1,
+      "energy": 1,
+      "draw": 1,
+      "vp": 3
+    },
     "sheet": "aliens/anomalies.webp",
     "row": 0,
     "col": 3,
@@ -2174,7 +2678,7 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "cost": 1,
     "income": "credits",
     "sector": "red",
-    "freeAction": "move",
+    "freeAction": "credit",
     "alienId": "anomalies",
     "sheet": "aliens/anomalies.webp",
     "row": 0,
@@ -2190,8 +2694,11 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "cost": 2,
     "income": "card",
     "sector": "red",
-    "freeAction": "move",
+    "freeAction": "credit",
     "alienId": "anomalies",
+    "parsedEffects": {
+      "scan": 1
+    },
     "sheet": "aliens/anomalies.webp",
     "row": 1,
     "col": 0,
@@ -2206,8 +2713,11 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "cost": 2,
     "income": "credits",
     "sector": "blue",
-    "freeAction": "move",
+    "freeAction": "credit",
     "alienId": "anomalies",
+    "parsedEffects": {
+      "rotateSolar": true
+    },
     "sheet": "aliens/anomalies.webp",
     "row": 1,
     "col": 1,
@@ -2224,6 +2734,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "sector": "black",
     "freeAction": "publicity",
     "alienId": "anomalies",
+    "parsedEffects": {
+      "traceYellow": 1
+    },
     "sheet": "aliens/anomalies.webp",
     "row": 1,
     "col": 2,
@@ -2238,8 +2751,11 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "cost": 1,
     "income": "energy",
     "sector": "blue",
-    "freeAction": "move",
+    "freeAction": "credit",
     "alienId": "anomalies",
+    "parsedEffects": {
+      "draw": 3
+    },
     "sheet": "aliens/anomalies.webp",
     "row": 1,
     "col": 3,
@@ -2256,6 +2772,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "sector": "blue",
     "freeAction": "publicity",
     "alienId": "anomalies",
+    "parsedEffects": {
+      "launchProbe": true
+    },
     "sheet": "aliens/anomalies.webp",
     "row": 1,
     "col": 4,
@@ -2270,8 +2789,12 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "cost": 1,
     "income": "energy",
     "sector": "red",
-    "freeAction": "move",
+    "freeAction": "credit",
     "alienId": "centaurians",
+    "parsedEffects": {
+      "draw": 1,
+      "traceRed": 1
+    },
     "sheet": "aliens/centaurians.webp",
     "row": 0,
     "col": 0,
@@ -2286,8 +2809,12 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "cost": 1,
     "income": "credits",
     "sector": "blue",
-    "freeAction": "move",
+    "freeAction": "credit",
     "alienId": "centaurians",
+    "parsedEffects": {
+      "publicity": 2,
+      "traceBlue": 1
+    },
     "sheet": "aliens/centaurians.webp",
     "row": 0,
     "col": 1,
@@ -2302,8 +2829,11 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "cost": 1,
     "income": "credits",
     "sector": "red",
-    "freeAction": "move",
+    "freeAction": "credit",
     "alienId": "centaurians",
+    "parsedEffects": {
+      "data": 2
+    },
     "sheet": "aliens/centaurians.webp",
     "row": 0,
     "col": 2,
@@ -2320,6 +2850,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "sector": "blue",
     "freeAction": "publicity",
     "alienId": "centaurians",
+    "parsedEffects": {
+      "rotateSolar": true
+    },
     "sheet": "aliens/centaurians.webp",
     "row": 0,
     "col": 3,
@@ -2336,6 +2869,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "sector": "yellow",
     "freeAction": "publicity",
     "alienId": "centaurians",
+    "parsedEffects": {
+      "publicity": 1,
+      "credits": 1
+    },
     "sheet": "aliens/centaurians.webp",
     "row": 0,
     "col": 4,
@@ -2350,8 +2887,13 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "cost": 2,
     "income": "energy",
     "sector": "black",
-    "freeAction": "move",
+    "freeAction": "credit",
     "alienId": "centaurians",
+    "parsedEffects": {
+      "draw": 1,
+      "credits": 1,
+      "traceYellow": 1
+    },
     "sheet": "aliens/centaurians.webp",
     "row": 1,
     "col": 0,
@@ -2368,6 +2910,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "sector": "yellow",
     "freeAction": "publicity",
     "alienId": "centaurians",
+    "parsedEffects": {
+      "data": 1,
+      "traceYellow": 1
+    },
     "sheet": "aliens/centaurians.webp",
     "row": 1,
     "col": 1,
@@ -2382,8 +2928,11 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "cost": 2,
     "income": "credits",
     "sector": "red",
-    "freeAction": "move",
+    "freeAction": "credit",
     "alienId": "centaurians",
+    "parsedEffects": {
+      "rotateSolar": true
+    },
     "sheet": "aliens/centaurians.webp",
     "row": 1,
     "col": 2,
@@ -2400,6 +2949,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "sector": "yellow",
     "freeAction": "publicity",
     "alienId": "centaurians",
+    "parsedEffects": {
+      "scan": 2
+    },
     "sheet": "aliens/centaurians.webp",
     "row": 1,
     "col": 3,
@@ -2414,8 +2966,11 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "cost": 1,
     "income": "credits",
     "sector": "blue",
-    "freeAction": "move",
+    "freeAction": "credit",
     "alienId": "centaurians",
+    "parsedEffects": {
+      "launchProbe": true
+    },
     "sheet": "aliens/centaurians.webp",
     "row": 1,
     "col": 4,
@@ -2446,8 +3001,12 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "cost": 3,
     "income": "card",
     "sector": "yellow",
-    "freeAction": "move",
+    "freeAction": "credit",
     "alienId": "mascamites",
+    "parsedEffects": {
+      "publicity": 1,
+      "rotateSolar": true
+    },
     "sheet": "aliens/mascamites.webp",
     "row": 0,
     "col": 1,
@@ -2462,7 +3021,7 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "cost": 1,
     "income": "card",
     "sector": "blue",
-    "freeAction": "move",
+    "freeAction": "credit",
     "alienId": "mascamites",
     "sheet": "aliens/mascamites.webp",
     "row": 0,
@@ -2480,6 +3039,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "sector": "blue",
     "freeAction": "publicity",
     "alienId": "mascamites",
+    "parsedEffects": {
+      "move": 1,
+      "data": 2
+    },
     "sheet": "aliens/mascamites.webp",
     "row": 0,
     "col": 3,
@@ -2494,8 +3057,12 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "cost": 3,
     "income": "energy",
     "sector": "blue",
-    "freeAction": "move",
+    "freeAction": "credit",
     "alienId": "mascamites",
+    "parsedEffects": {
+      "publicity": 1,
+      "rotateSolar": true
+    },
     "sheet": "aliens/mascamites.webp",
     "row": 0,
     "col": 4,
@@ -2510,8 +3077,12 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "cost": 1,
     "income": "credits",
     "sector": "red",
-    "freeAction": "move",
+    "freeAction": "credit",
     "alienId": "mascamites",
+    "parsedEffects": {
+      "vp": 2,
+      "draw": 1
+    },
     "sheet": "aliens/mascamites.webp",
     "row": 1,
     "col": 0,
@@ -2526,8 +3097,12 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "cost": 1,
     "income": "energy",
     "sector": "yellow",
-    "freeAction": "move",
+    "freeAction": "credit",
     "alienId": "mascamites",
+    "parsedEffects": {
+      "vp": 3,
+      "credits": 1
+    },
     "sheet": "aliens/mascamites.webp",
     "row": 1,
     "col": 1,
@@ -2542,8 +3117,12 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "cost": 3,
     "income": "credits",
     "sector": "yellow",
-    "freeAction": "move",
+    "freeAction": "credit",
     "alienId": "mascamites",
+    "parsedEffects": {
+      "publicity": 1,
+      "rotateSolar": true
+    },
     "sheet": "aliens/mascamites.webp",
     "row": 1,
     "col": 2,
@@ -2560,6 +3139,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "sector": "black",
     "freeAction": "publicity",
     "alienId": "mascamites",
+    "parsedEffects": {
+      "vp": 3,
+      "data": 3
+    },
     "sheet": "aliens/mascamites.webp",
     "row": 1,
     "col": 3,
@@ -2574,8 +3157,12 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "cost": 2,
     "income": "credits",
     "sector": "red",
-    "freeAction": "move",
+    "freeAction": "credit",
     "alienId": "mascamites",
+    "parsedEffects": {
+      "vp": 6,
+      "publicity": 2
+    },
     "sheet": "aliens/mascamites.webp",
     "row": 1,
     "col": 4,
@@ -2590,8 +3177,12 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "cost": 2,
     "income": "energy",
     "sector": "red",
-    "freeAction": "move",
+    "freeAction": "credit",
     "alienId": "oumuamua",
+    "parsedEffects": {
+      "scan": 1,
+      "vp": 4
+    },
     "sheet": "aliens/oumuamua.webp",
     "row": 0,
     "col": 0,
@@ -2606,8 +3197,13 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "cost": 1,
     "income": "energy",
     "sector": "red",
-    "freeAction": "move",
+    "freeAction": "credit",
     "alienId": "oumuamua",
+    "parsedEffects": {
+      "data": 1,
+      "publicity": 1,
+      "vp": 3
+    },
     "sheet": "aliens/oumuamua.webp",
     "row": 0,
     "col": 1,
@@ -2624,6 +3220,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "sector": "yellow",
     "freeAction": "publicity",
     "alienId": "oumuamua",
+    "parsedEffects": {
+      "scan": 1,
+      "vp": 11
+    },
     "sheet": "aliens/oumuamua.webp",
     "row": 0,
     "col": 2,
@@ -2638,7 +3238,7 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "cost": 1,
     "income": "card",
     "sector": "black",
-    "freeAction": "move",
+    "freeAction": "credit",
     "alienId": "oumuamua",
     "sheet": "aliens/oumuamua.webp",
     "row": 0,
@@ -2654,8 +3254,11 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "cost": 2,
     "income": "card",
     "sector": "blue",
-    "freeAction": "move",
+    "freeAction": "credit",
     "alienId": "oumuamua",
+    "parsedEffects": {
+      "rotateSolar": true
+    },
     "sheet": "aliens/oumuamua.webp",
     "row": 0,
     "col": 4,
@@ -2670,8 +3273,11 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "cost": 2,
     "income": "credits",
     "sector": "yellow",
-    "freeAction": "move",
+    "freeAction": "credit",
     "alienId": "oumuamua",
+    "parsedEffects": {
+      "move": 4
+    },
     "sheet": "aliens/oumuamua.webp",
     "row": 1,
     "col": 0,
@@ -2686,7 +3292,7 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "cost": 1,
     "income": "credits",
     "sector": "blue",
-    "freeAction": "move",
+    "freeAction": "credit",
     "alienId": "oumuamua",
     "sheet": "aliens/oumuamua.webp",
     "row": 1,
@@ -2704,6 +3310,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "sector": "red",
     "freeAction": "publicity",
     "alienId": "oumuamua",
+    "parsedEffects": {
+      "launchProbe": true
+    },
     "sheet": "aliens/oumuamua.webp",
     "row": 1,
     "col": 2,
@@ -2718,8 +3327,11 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "cost": 3,
     "income": "credits",
     "sector": "yellow",
-    "freeAction": "move",
+    "freeAction": "credit",
     "alienId": "oumuamua",
+    "parsedEffects": {
+      "scan": 3
+    },
     "sheet": "aliens/oumuamua.webp",
     "row": 1,
     "col": 3,
@@ -2736,6 +3348,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "sector": "blue",
     "freeAction": "publicity",
     "alienId": "oumuamua",
+    "parsedEffects": {
+      "scan": 1,
+      "data": 1
+    },
     "sheet": "aliens/oumuamua.webp",
     "row": 1,
     "col": 4,
@@ -2983,6 +3599,378 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "rows": 3
   },
   {
+    "id": "asa_ET_1",
+    "rawId": "ET.1",
+    "nameEn": "Glyphid Cipher (ET.1)",
+    "kind": "alien",
+    "cost": 1,
+    "income": "card",
+    "sector": "black",
+    "freeAction": "publicity",
+    "alienId": "glyphids",
+    "sheet": "aliens/glyphids.webp",
+    "row": 0,
+    "col": 0,
+    "cols": 5,
+    "rows": 2
+  },
+  {
+    "id": "asa_ET_2",
+    "rawId": "ET.2",
+    "nameEn": "Glyphid Cipher (ET.2)",
+    "kind": "alien",
+    "cost": 1,
+    "income": "energy",
+    "sector": "blue",
+    "freeAction": "publicity",
+    "alienId": "glyphids",
+    "sheet": "aliens/glyphids.webp",
+    "row": 0,
+    "col": 1,
+    "cols": 5,
+    "rows": 2
+  },
+  {
+    "id": "asa_ET_3",
+    "rawId": "ET.3",
+    "nameEn": "Glyphid Cipher (ET.3)",
+    "kind": "alien",
+    "cost": 0,
+    "income": "credits",
+    "sector": "yellow",
+    "freeAction": "data",
+    "alienId": "glyphids",
+    "sheet": "aliens/glyphids.webp",
+    "row": 0,
+    "col": 2,
+    "cols": 5,
+    "rows": 2
+  },
+  {
+    "id": "asa_ET_4",
+    "rawId": "ET.4",
+    "nameEn": "Glyphid Cipher (ET.4)",
+    "kind": "alien",
+    "cost": 0,
+    "income": "card",
+    "sector": "red",
+    "freeAction": "data",
+    "alienId": "glyphids",
+    "sheet": "aliens/glyphids.webp",
+    "row": 0,
+    "col": 3,
+    "cols": 5,
+    "rows": 2
+  },
+  {
+    "id": "asa_ET_5",
+    "rawId": "ET.5",
+    "nameEn": "Glyphid Cipher (ET.5)",
+    "kind": "alien",
+    "cost": 1,
+    "income": "energy",
+    "sector": "yellow",
+    "freeAction": "data",
+    "alienId": "glyphids",
+    "parsedEffects": {
+      "scan": 1
+    },
+    "sheet": "aliens/glyphids.webp",
+    "row": 0,
+    "col": 4,
+    "cols": 5,
+    "rows": 2
+  },
+  {
+    "id": "asa_ET_6",
+    "rawId": "ET.6",
+    "nameEn": "Glyphid Cipher (ET.6)",
+    "kind": "alien",
+    "cost": 1,
+    "income": "credits",
+    "sector": "red",
+    "freeAction": "data",
+    "alienId": "glyphids",
+    "parsedEffects": {
+      "publicity": 1,
+      "data": 1
+    },
+    "sheet": "aliens/glyphids.webp",
+    "row": 1,
+    "col": 0,
+    "cols": 5,
+    "rows": 2
+  },
+  {
+    "id": "asa_ET_7",
+    "rawId": "ET.7",
+    "nameEn": "Glyphid Cipher (ET.7)",
+    "kind": "alien",
+    "cost": 1,
+    "income": "card",
+    "sector": "red",
+    "freeAction": "data",
+    "alienId": "glyphids",
+    "parsedEffects": {
+      "draw": 1
+    },
+    "sheet": "aliens/glyphids.webp",
+    "row": 1,
+    "col": 1,
+    "cols": 5,
+    "rows": 2
+  },
+  {
+    "id": "asa_ET_8",
+    "rawId": "ET.8",
+    "nameEn": "Glyphid Cipher (ET.8)",
+    "kind": "alien",
+    "cost": 1,
+    "income": "energy",
+    "sector": "blue",
+    "freeAction": "publicity",
+    "alienId": "glyphids",
+    "sheet": "aliens/glyphids.webp",
+    "row": 1,
+    "col": 2,
+    "cols": 5,
+    "rows": 2
+  },
+  {
+    "id": "asa_ET_9",
+    "rawId": "ET.9",
+    "nameEn": "Glyphid Cipher (ET.9)",
+    "kind": "alien",
+    "cost": 1,
+    "income": "credits",
+    "sector": "yellow",
+    "freeAction": "data",
+    "alienId": "glyphids",
+    "sheet": "aliens/glyphids.webp",
+    "row": 1,
+    "col": 3,
+    "cols": 5,
+    "rows": 2
+  },
+  {
+    "id": "asa_ET_10",
+    "rawId": "ET.10",
+    "nameEn": "Glyphid Cipher (ET.10)",
+    "kind": "alien",
+    "cost": 2,
+    "income": "card",
+    "sector": "blue",
+    "freeAction": "publicity",
+    "alienId": "glyphids",
+    "parsedEffects": {
+      "launchProbe": true
+    },
+    "sheet": "aliens/glyphids.webp",
+    "row": 1,
+    "col": 4,
+    "cols": 5,
+    "rows": 2
+  },
+  {
+    "id": "asa_ET_11",
+    "rawId": "ET.11",
+    "nameEn": "Biosignature Screening",
+    "kind": "alien",
+    "cost": 1,
+    "income": "energy",
+    "sector": "red",
+    "freeAction": "credit",
+    "alienId": "amoeba",
+    "parsedEffects": {
+      "draw": 1,
+      "traceRed": 1
+    },
+    "sheet": "aliens/amoeba.webp",
+    "row": 0,
+    "col": 0,
+    "cols": 5,
+    "rows": 2
+  },
+  {
+    "id": "asa_ET_12",
+    "rawId": "ET.12",
+    "nameEn": "Physical Characterization",
+    "kind": "alien",
+    "cost": 1,
+    "income": "card",
+    "sector": "yellow",
+    "freeAction": "credit",
+    "alienId": "amoeba",
+    "parsedEffects": {
+      "draw": 1,
+      "traceYellow": 1
+    },
+    "sheet": "aliens/amoeba.webp",
+    "row": 0,
+    "col": 1,
+    "cols": 5,
+    "rows": 2
+  },
+  {
+    "id": "asa_ET_13",
+    "rawId": "ET.13",
+    "nameEn": "Genome Characterization",
+    "kind": "alien",
+    "cost": 1,
+    "income": "credits",
+    "sector": "blue",
+    "freeAction": "credit",
+    "alienId": "amoeba",
+    "parsedEffects": {
+      "draw": 1,
+      "traceBlue": 1
+    },
+    "sheet": "aliens/amoeba.webp",
+    "row": 0,
+    "col": 2,
+    "cols": 5,
+    "rows": 2
+  },
+  {
+    "id": "asa_ET_14",
+    "rawId": "ET.14",
+    "nameEn": "Breakthrough Theory",
+    "kind": "alien",
+    "cost": 1,
+    "income": "card",
+    "sector": "red",
+    "freeAction": "credit",
+    "alienId": "amoeba",
+    "parsedEffects": {
+      "publicity": 3
+    },
+    "sheet": "aliens/amoeba.webp",
+    "row": 0,
+    "col": 3,
+    "cols": 5,
+    "rows": 2
+  },
+  {
+    "id": "asa_ET_15",
+    "rawId": "ET.15",
+    "nameEn": "Low-gravity Research",
+    "kind": "alien",
+    "cost": 2,
+    "income": "energy",
+    "sector": "yellow",
+    "freeAction": "publicity",
+    "alienId": "amoeba",
+    "parsedEffects": {
+      "launchProbe": true,
+      "traceYellow": 1,
+      "data": 2
+    },
+    "sheet": "aliens/amoeba.webp",
+    "row": 0,
+    "col": 4,
+    "cols": 5,
+    "rows": 2
+  },
+  {
+    "id": "asa_ET_16",
+    "rawId": "ET.16",
+    "nameEn": "Automated Analysis",
+    "kind": "alien",
+    "cost": 2,
+    "income": "card",
+    "sector": "blue",
+    "freeAction": "publicity",
+    "alienId": "amoeba",
+    "parsedEffects": {
+      "data": 5,
+      "traceBlue": 1
+    },
+    "sheet": "aliens/amoeba.webp",
+    "row": 1,
+    "col": 0,
+    "cols": 5,
+    "rows": 2
+  },
+  {
+    "id": "asa_ET_17",
+    "rawId": "ET.17",
+    "nameEn": "Safety Protocols",
+    "kind": "alien",
+    "cost": 1,
+    "income": "credits",
+    "sector": "red",
+    "freeAction": "credit",
+    "alienId": "amoeba",
+    "parsedEffects": {
+      "publicity": 1,
+      "traceYellow": 1,
+      "traceRed": 1,
+      "traceBlue": 1
+    },
+    "sheet": "aliens/amoeba.webp",
+    "row": 1,
+    "col": 1,
+    "cols": 5,
+    "rows": 2
+  },
+  {
+    "id": "asa_ET_18",
+    "rawId": "ET.18",
+    "nameEn": "Scientific Papers",
+    "kind": "alien",
+    "cost": 1,
+    "income": "credits",
+    "sector": "blue",
+    "freeAction": "credit",
+    "alienId": "amoeba",
+    "parsedEffects": {
+      "draw": 2,
+      "publicity": 2
+    },
+    "sheet": "aliens/amoeba.webp",
+    "row": 1,
+    "col": 2,
+    "cols": 5,
+    "rows": 2
+  },
+  {
+    "id": "asa_ET_19",
+    "rawId": "ET.19",
+    "nameEn": "Extreme Conditions Testing",
+    "kind": "alien",
+    "cost": 0,
+    "income": "energy",
+    "sector": "black",
+    "freeAction": "publicity",
+    "alienId": "amoeba",
+    "sheet": "aliens/amoeba.webp",
+    "row": 1,
+    "col": 3,
+    "cols": 5,
+    "rows": 2
+  },
+  {
+    "id": "asa_ET_20",
+    "rawId": "ET.20",
+    "nameEn": "Place of Origin",
+    "kind": "alien",
+    "cost": 1,
+    "income": "energy",
+    "sector": "yellow",
+    "freeAction": "credit",
+    "alienId": "amoeba",
+    "parsedEffects": {
+      "scan": 1,
+      "publicity": 1,
+      "traceRed": 1
+    },
+    "sheet": "aliens/amoeba.webp",
+    "row": 1,
+    "col": 4,
+    "cols": 5,
+    "rows": 2
+  },
+  {
     "id": "sa_1",
     "rawId": "1",
     "nameEn": "Reusable Lander",
@@ -3013,6 +4001,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "black",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "scan": 3
+    },
     "imagePath": "cards/space-agency/3.webp"
   },
   {
@@ -3024,6 +4015,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "black",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "scan": 1,
+      "move": 1
+    },
     "imagePath": "cards/space-agency/4.webp"
   },
   {
@@ -3035,6 +4030,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "blue",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "data": 1,
+      "move": 1
+    },
     "imagePath": "cards/space-agency/5.webp"
   },
   {
@@ -3046,6 +4045,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "blue",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "move": 1
+    },
     "imagePath": "cards/space-agency/6.webp"
   },
   {
@@ -3057,6 +4059,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "red",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "rotateSolar": true,
+      "credits": 2
+    },
     "imagePath": "cards/space-agency/7.webp"
   },
   {
@@ -3068,6 +4074,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "yellow",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "rotateSolar": true
+    },
     "imagePath": "cards/space-agency/8.webp"
   },
   {
@@ -3079,6 +4088,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "blue",
     "freeAction": "data",
+    "parsedEffects": {
+      "rotateSolar": true,
+      "publicity": 3
+    },
     "imagePath": "cards/space-agency/9.webp"
   },
   {
@@ -3090,6 +4103,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "red",
     "freeAction": "move",
+    "parsedEffects": {
+      "publicity": 10
+    },
     "imagePath": "cards/space-agency/10.webp"
   },
   {
@@ -3101,6 +4117,12 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "red",
     "freeAction": "data",
+    "parsedEffects": {
+      "launchProbe": true,
+      "publicity": 1,
+      "vp": 3,
+      "energy": 2
+    },
     "imagePath": "cards/space-agency/11.webp"
   },
   {
@@ -3112,6 +4134,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "yellow",
     "freeAction": "data",
+    "parsedEffects": {
+      "move": 2
+    },
     "imagePath": "cards/space-agency/12.webp"
   },
   {
@@ -3123,6 +4148,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "yellow",
     "freeAction": "move",
+    "parsedEffects": {
+      "scan": 1
+    },
     "imagePath": "cards/space-agency/13.webp"
   },
   {
@@ -3134,6 +4162,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "blue",
     "freeAction": "data",
+    "parsedEffects": {
+      "launchProbe": true,
+      "publicity": 1
+    },
     "imagePath": "cards/space-agency/14.webp"
   },
   {
@@ -3145,6 +4177,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "blue",
     "freeAction": "data",
+    "parsedEffects": {
+      "rotateSolar": true
+    },
     "imagePath": "cards/space-agency/15.webp"
   },
   {
@@ -3156,6 +4191,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "blue",
     "freeAction": "move",
+    "parsedEffects": {
+      "publicity": 5,
+      "vp": 2
+    },
     "imagePath": "cards/space-agency/16.webp"
   },
   {
@@ -3178,6 +4217,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "red",
     "freeAction": "data",
+    "parsedEffects": {
+      "rotateSolar": true
+    },
     "imagePath": "cards/space-agency/18.webp"
   },
   {
@@ -3200,6 +4242,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "red",
     "freeAction": "move",
+    "parsedEffects": {
+      "publicity": 1
+    },
     "imagePath": "cards/space-agency/20.webp"
   },
   {
@@ -3211,6 +4256,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "blue",
     "freeAction": "data",
+    "parsedEffects": {
+      "energy": 2
+    },
     "imagePath": "cards/space-agency/21.webp"
   },
   {
@@ -3222,6 +4270,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "yellow",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "scan": 2
+    },
     "imagePath": "cards/space-agency/22.webp"
   },
   {
@@ -3233,6 +4284,11 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "yellow",
     "freeAction": "move",
+    "parsedEffects": {
+      "publicity": 1,
+      "draw": 1,
+      "vp": 3
+    },
     "imagePath": "cards/space-agency/23.webp"
   },
   {
@@ -3244,6 +4300,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "yellow",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "launchProbe": true
+    },
     "imagePath": "cards/space-agency/24.webp"
   },
   {
@@ -3255,6 +4314,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "red",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "scan": 2
+    },
     "imagePath": "cards/space-agency/25.webp"
   },
   {
@@ -3266,6 +4328,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "blue",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "data": 2
+    },
     "imagePath": "cards/space-agency/26.webp"
   },
   {
@@ -3288,6 +4353,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "red",
     "freeAction": "data",
+    "parsedEffects": {
+      "publicity": 2,
+      "draw": 1
+    },
     "imagePath": "cards/space-agency/28.webp"
   },
   {
@@ -3310,6 +4379,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "blue",
     "freeAction": "move",
+    "parsedEffects": {
+      "publicity": 1
+    },
     "imagePath": "cards/space-agency/30.webp"
   },
   {
@@ -3332,6 +4404,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "red",
     "freeAction": "data",
+    "parsedEffects": {
+      "publicity": 1,
+      "draw": 2
+    },
     "imagePath": "cards/space-agency/32.webp"
   },
   {
@@ -3343,6 +4419,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "blue",
     "freeAction": "move",
+    "parsedEffects": {
+      "publicity": 1,
+      "launchProbe": true
+    },
     "imagePath": "cards/space-agency/33.webp"
   },
   {
@@ -3365,6 +4445,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "yellow",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "scan": 1,
+      "energy": 1
+    },
     "imagePath": "cards/space-agency/35.webp"
   },
   {
@@ -3376,6 +4460,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "black",
     "freeAction": "move",
+    "parsedEffects": {
+      "scan": 3
+    },
     "imagePath": "cards/space-agency/36.webp"
   },
   {
@@ -3387,6 +4474,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "yellow",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "scan": 1
+    },
     "imagePath": "cards/space-agency/37.webp"
   },
   {
@@ -3398,6 +4488,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "yellow",
     "freeAction": "data",
+    "parsedEffects": {
+      "publicity": 1,
+      "move": 1
+    },
     "imagePath": "cards/space-agency/38.webp"
   },
   {
@@ -3409,6 +4503,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "red",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "move": 2
+    },
     "imagePath": "cards/space-agency/39.webp"
   },
   {
@@ -3420,6 +4517,9 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "credits",
     "sector": "blue",
     "freeAction": "data",
+    "parsedEffects": {
+      "move": 5
+    },
     "imagePath": "cards/space-agency/40.webp"
   },
   {
@@ -3431,6 +4531,12 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "energy",
     "sector": "blue",
     "freeAction": "move",
+    "parsedEffects": {
+      "scan": 1,
+      "publicity": 1,
+      "draw": 1,
+      "vp": 4
+    },
     "imagePath": "cards/space-agency/41.webp"
   },
   {
@@ -3442,6 +4548,10 @@ export const RAW_MANIFEST_CARDS: readonly RawManifestCard[] = [
     "income": "card",
     "sector": "yellow",
     "freeAction": "publicity",
+    "parsedEffects": {
+      "scan": 1,
+      "vp": 8
+    },
     "imagePath": "cards/space-agency/42.webp"
   }
 ];

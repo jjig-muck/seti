@@ -6,7 +6,7 @@ import { SETI_CARD_MAP } from '../data/setiCards';
 import { ORG_MAP, SPACE_AGENCY_ORGS } from '../data/setiOrganizations';
 import { calculateScoreBreakdown } from '../engine/setiEngine';
 import type { AlienId, PlayerState, SetiGameState } from '../types/seti';
-import { assetUrl } from '../utils/assets';
+import { FREE_ACTION_LABEL_KO, assetUrl } from '../utils/assets';
 import { SetiCardView } from './SetiCardView';
 
 /* 1. 우주 기관 선택 모달 (확장 ON 시작 시) */
@@ -113,7 +113,7 @@ export function CardInspectModal({
             </button>
             {!fromRow && (
               <button type="button" className="seti-btn-ghost" disabled={!canPlay} onClick={onDiscard}>
-                버리기 (자유 행동)
+                버리기 ({FREE_ACTION_LABEL_KO[card.freeAction]})
               </button>
             )}
           </div>
@@ -189,19 +189,22 @@ export function PassRoundModal({
 /* 4. 외계 지성체 최초 발견 축하 모달 */
 export function DiscoveryModal({
   alienId,
+  slotIndex,
   onClose,
 }: {
   alienId: AlienId | null;
+  slotIndex?: number;
   onClose: () => void;
 }) {
   if (!alienId) return null;
   const sp = ALIEN_SPECIES[alienId];
   if (!sp) return null;
+  const vpGain = slotIndex === 1 ? 3 : sp.discoveryReward.vp;
   return (
     <div className="seti-modal-backdrop" role="dialog" aria-modal="true" aria-label="외계 지성체 발견" onClick={onClose}>
       <div className="seti-modal seti-modal--discovery" style={{ borderColor: sp.colorHex }} onClick={(e) => e.stopPropagation()}>
         <div className="seti-disc-badge">
-          <Award size={15} /> FIRST CONTACT!
+          <Award size={15} /> FIRST CONTACT! (+{vpGain} VP)
         </div>
         <img src={assetUrl(sp.imagePath)} alt={sp.nameKo} className="seti-disc-img" />
         <h2 className="seti-disc-title">{sp.nameKo} 최초 발견!!</h2>

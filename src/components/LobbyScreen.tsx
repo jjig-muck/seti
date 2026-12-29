@@ -28,24 +28,31 @@ export function LobbyScreen({
   const [aiLevel, setAiLevel] = useState(2);
   const [rivalDifficulty, setRivalDifficulty] = useState<1 | 2 | 3 | 4>(1);
   const [alienMode, setAlienMode] = useState<'random' | 'pick'>('random');
-  const [pickedAliens, setPickedAliens] = useState<[AlienId, AlienId]>(['centaurians', 'anomalies']);
+  const [pickedAliens, setPickedAliens] = useState<AlienId[]>(['centaurians', 'anomalies']);
   const [beginnerHintsOn, setBeginnerHintsOn] = useState(true);
 
   const alienPool = useSpaceAgency ? ALL_ALIEN_IDS : BASE_ALIEN_IDS;
 
   const toggleAlienPick = (id: AlienId) => {
-    if (pickedAliens[0] === id || pickedAliens[1] === id) return;
-    setPickedAliens([pickedAliens[1], id]);
+    setPickedAliens((prev) => {
+      if (prev.includes(id)) return prev.filter((x) => x !== id);
+      if (prev.length >= 2) return [prev[1], id];
+      return [...prev, id];
+    });
   };
 
   const handleStart = () => {
-    const validPair: [AlienId, AlienId] | null =
-      alienMode === 'pick'
-        ? [
-            alienPool.includes(pickedAliens[0]) ? pickedAliens[0] : alienPool[0],
-            alienPool.includes(pickedAliens[1]) ? pickedAliens[1] : alienPool[1],
-          ]
-        : null;
+    let validPair: [AlienId, AlienId] | null = null;
+    if (alienMode === 'pick') {
+      const filtered = pickedAliens.filter((id) => alienPool.includes(id));
+      if (filtered.length >= 2) {
+        validPair = [filtered[0], filtered[1]];
+      } else if (filtered.length === 1) {
+        const rest = alienPool.filter((id) => id !== filtered[0]);
+        const other = rest[Math.floor(Math.random() * rest.length)];
+        validPair = [filtered[0], other];
+      }
+    }
     onStart({
       mode,
       useSpaceAgency,
@@ -231,24 +238,29 @@ export function LobbyScreen({
           </div>
 
           {alienMode === 'pick' ? (
-            <div className="seti-alien-picker">
-              {alienPool.map((aid) => {
-                const sp = ALIEN_SPECIES[aid];
-                const isSel = pickedAliens[0] === aid || pickedAliens[1] === aid;
-                return (
-                  <button
-                    key={aid}
-                    type="button"
-                    className={`seti-alien-pick-btn ${isSel ? 'is-active' : ''}`}
-                    style={{ borderColor: isSel ? sp.colorHex : undefined }}
-                    onClick={() => toggleAlienPick(aid)}
-                  >
-                    <img src={assetUrl(sp.filterIconPath)} alt={sp.nameKo} />
-                    <span>{sp.nameKo}</span>
-                  </button>
-                );
-              })}
-            </div>
+            <>
+              <div className="seti-field-mini">
+                선택됨 {pickedAliens.filter((id) => alienPool.includes(id)).length}/2 (다시 탭하면 해제 · 부족분은 랜덤 보충)
+              </div>
+              <div className="seti-alien-picker">
+                {alienPool.map((aid) => {
+                  const sp = ALIEN_SPECIES[aid];
+                  const isSel = pickedAliens.includes(aid);
+                  return (
+                    <button
+                      key={aid}
+                      type="button"
+                      className={`seti-alien-pick-btn ${isSel ? 'is-active' : ''}`}
+                      style={{ borderColor: isSel ? sp.colorHex : undefined }}
+                      onClick={() => toggleAlienPick(aid)}
+                    >
+                      <img src={assetUrl(sp.filterIconPath)} alt={sp.nameKo} />
+                      <span>{sp.nameKo}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </>
           ) : (
             <div className="seti-alien-rand-hint">
               <Sparkles size={13} />

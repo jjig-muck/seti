@@ -43,86 +43,94 @@ function translateTitle(raw: RawManifestCard): string {
   return hits.length > 0 ? `${hits.join(' ')} (${raw.nameEn})` : raw.nameEn;
 }
 
-// 비용·종류·외계인·자유행동 조합으로 밸런스 잡힌 실제 실행 효과 생성
-function deriveEffect(raw: RawManifestCard): { effect: CardEffectSpec; effectKo: string } {
+function formatEffectKo(eff: CardEffectSpec): string {
   const parts: string[] = [];
+  if (eff.credits) parts.push(`크레딧 +${eff.credits}`);
+  if (eff.energy) parts.push(`에너지 +${eff.energy}`);
+  if (eff.data) parts.push(`데이터 +${eff.data}`);
+  if (eff.publicity) parts.push(`홍보 +${eff.publicity}`);
+  if (eff.move) parts.push(`이동 +${eff.move}`);
+  if (eff.draw) parts.push(`카드 +${eff.draw}`);
+  if (eff.scan) parts.push(`신호 +${eff.scan}`);
+  if (eff.launchProbe) parts.push('무료 탐사선 발사');
+  if (eff.rotateSolar) parts.push('태양계 회전');
+  if (eff.traceYellow) parts.push(`황색 흔적 +${eff.traceYellow}`);
+  if (eff.traceBlue) parts.push(`청색 흔적 +${eff.traceBlue}`);
+  if (eff.traceRed) parts.push(`적색 흔적 +${eff.traceRed}`);
+  if (eff.incomeCredits) parts.push(`크레딧 수입 +${eff.incomeCredits}`);
+  if (eff.incomeEnergy) parts.push(`에너지 수입 +${eff.incomeEnergy}`);
+  if (eff.incomeCards) parts.push(`카드 수입 +${eff.incomeCards}`);
+  if (eff.vp) parts.push(`VP +${eff.vp}`);
+  return parts.join(' · ');
+}
+
+// 실물 카드 파싱 효과(parsedEffects)를 우선 적용하고, 비어 있는 특수 텍스트 카드만 밸런스 안전 폴백 사용
+function deriveEffect(raw: RawManifestCard): { effect: CardEffectSpec; effectKo: string } {
+  if (raw.parsedEffects && Object.keys(raw.parsedEffects).length > 0) {
+    const eff: CardEffectSpec = { ...raw.parsedEffects };
+    // 외계인 카드 중 아메바·글리피드 전용 보너스 보강
+    if (raw.kind === 'alien' && raw.alienId === 'amoeba' && !eff.data) eff.data = 1;
+    if (raw.kind === 'alien' && raw.alienId === 'glyphids' && !eff.vp) eff.vp = 2 + raw.cost * 2;
+    return { effect: eff, effectKo: formatEffectKo(eff) };
+  }
+
   const eff: CardEffectSpec = {};
   const isHigh = raw.cost >= 3;
   const isMid = raw.cost === 2;
+  const isFree = raw.cost === 0;
 
   if (raw.kind === 'alien') {
-    eff.vp = 3 + raw.cost * 2;
-    eff.data = 2;
+    eff.vp = isFree ? 2 : 3 + raw.cost * 2;
+    eff.data = 1;
     eff.publicity = 1;
-    parts.push(`VP +${eff.vp}`, '데이터 +2', '홍보 +1');
     if (raw.alienId === 'centaurians') {
       eff.scan = 2;
       eff.traceYellow = 1;
-      parts.push('신호 +2', '황색 흔적 +1');
     } else if (raw.alienId === 'anomalies') {
       eff.energy = 2;
       eff.traceBlue = 1;
-      parts.push('에너지 +2', '청색 흔적 +1');
     } else if (raw.alienId === 'exertians') {
       eff.credits = 2;
       eff.vp += 2;
-      parts.push('크레딧 +2');
     } else if (raw.alienId === 'mascamites') {
       eff.traceRed = 1;
       eff.draw = 1;
-      parts.push('적색 흔적 +1', '카드 +1');
+    } else if (raw.alienId === 'amoeba') {
+      eff.data = 2;
+      eff.traceYellow = 1;
+    } else if (raw.alienId === 'glyphids') {
+      eff.draw = 1;
+      eff.vp += 2;
+      eff.traceBlue = 1;
     } else {
       eff.move = 2;
       eff.traceBlue = 1;
-      parts.push('이동 +2', '청색 흔적 +1');
     }
-    return { effect: eff, effectKo: parts.join(' · ') };
+    return { effect: eff, effectKo: formatEffectKo(eff) };
   }
 
-  // 본판 / 우주 기관 카드: 카드 비용·자유행동·수입 타입 기반 밸런스 효과
-  if (raw.freeAction === 'data') {
-    eff.data = isHigh ? 4 : isMid ? 3 : 2;
-    parts.push(`데이터 +${eff.data}`);
-  } else if (raw.freeAction === 'publicity') {
-    eff.publicity = isHigh ? 4 : isMid ? 3 : 2;
-    parts.push(`홍보 +${eff.publicity}`);
-  } else if (raw.freeAction === 'move') {
-    eff.move = isHigh ? 3 : isMid ? 2 : 1;
-    parts.push(`이동 +${eff.move}`);
-  } else {
-    eff.credits = isHigh ? 3 : isMid ? 2 : 1;
-    parts.push(`크레딧 +${eff.credits}`);
-  }
+  // 본판 / 우주 기관 폴백 (0코스트 카드 과도한 무료 VP 방지)
+  if (raw.freeAction === 'data') eff.data = isHigh ? 4 : isMid ? 3 : isFree ? 1 : 2;
+  else if (raw.freeAction === 'publicity') eff.publicity = isHigh ? 4 : isMid ? 3 : isFree ? 1 : 2;
+  else if (raw.freeAction === 'move') eff.move = isHigh ? 3 : isMid ? 2 : 1;
+  else eff.credits = isHigh ? 3 : isMid ? 2 : 1;
 
-  if (raw.income === 'energy') {
-    eff.energy = isHigh ? 3 : isMid ? 2 : 1;
-    parts.push(`에너지 +${eff.energy}`);
-  } else if (raw.income === 'card') {
-    eff.draw = isHigh ? 2 : 1;
-    parts.push(`카드 +${eff.draw}`);
-  } else {
-    eff.credits = (eff.credits ?? 0) + (isHigh ? 2 : 1);
-    parts.push(`추가 크레딧 +${isHigh ? 2 : 1}`);
-  }
+  if (raw.income === 'energy') eff.energy = isHigh ? 3 : isMid ? 2 : 1;
+  else if (raw.income === 'card') eff.draw = isHigh ? 2 : 1;
+  else eff.credits = (eff.credits ?? 0) + (isHigh ? 2 : 1);
 
-  // 섹터·이름 기반 특화 액션
   if (/scan|radio|signal|telescope|array|wave|observ/i.test(raw.nameEn) || raw.sector === 'red') {
     eff.scan = isHigh ? 2 : 1;
-    parts.push(`신호 +${eff.scan}`);
   }
   if (/probe|launch|lander|reusable|mission/i.test(raw.nameEn) && raw.cost >= 2) {
     eff.launchProbe = true;
-    parts.push('무료 탐사선 발사');
   }
   if (/solar|rotation|orbit|gravity|quantum/i.test(raw.nameEn) && raw.cost >= 2) {
     eff.rotateSolar = true;
-    parts.push('태양계 회전');
   }
 
-  eff.vp = raw.cost * 2 + (raw.kind === 'space_agency' ? 2 : 1);
-  parts.push(`VP +${eff.vp}`);
-
-  return { effect: eff, effectKo: parts.join(' · ') };
+  eff.vp = isFree ? 1 : raw.cost * 2 + (raw.kind === 'space_agency' ? 2 : 1);
+  return { effect: eff, effectKo: formatEffectKo(eff) };
 }
 
 export const ALL_SETI_CARDS: readonly SetiCardDef[] = RAW_MANIFEST_CARDS.map((raw) => {
